@@ -313,7 +313,7 @@ set script-interpreter := ["gnu-tk", "-i", "-l", "/bin/sh", "-eu"]
 ```
 
 These settings instruct `just` to run commands through a consistent interpreter environment,
-regardless of the host OS, helping you write scripts that work the same on Windows, macOS, and Linux.
+regardless of the host OS.
 
 ### Docker for Windows
 
