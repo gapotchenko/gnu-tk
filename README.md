@@ -358,7 +358,7 @@ RUN msiexec /i "$(gnu-tk path -h "$TEMP/Setup/Package.msi")" /quiet
 [`tio`](https://github.com/tio/tio) is a command-line terminal for serial ports. It exists primarily in
 Unix world, and is accessible on Windows via MSYS2 toolkit.
 
-This is how we can utilize it on Windows:
+Here is a simple way to utilize it on Windows:
 
 1. Install `tio` package:
    
@@ -368,7 +368,7 @@ This is how we can utilize it on Windows:
 
    `gnu-tk -t msys2 -l tio -b 115200 COM1`
 
-No fuzz with MSYS2 shell shenanigans, thanks to GNU-TK it just works.
+No fuzz with MSYS2 shell shenanigans.
 
 ## Conclusion
 
