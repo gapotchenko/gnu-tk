@@ -6,6 +6,9 @@
 
 Release date: not released yet
 
+- Fixed an issue on Windows and Unix where pressing `Ctrl+C` to interrupt a
+  command could cause GNU-TK to exit while the interactive shell was still
+  running
 - Built-in BusyBox for Windows upgraded to
   `v1.39.0-FRP-6354-g5f09fb446 (2025-10-27)`
 
