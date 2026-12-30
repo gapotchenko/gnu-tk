@@ -6,6 +6,8 @@
 
 Release date: not released yet
 
+- Fixed an issue where `gnu-tk path -h` failed to expand a leading `~` to the
+  user's home directory when using BusyBox on Windows
 - Fixed an issue on Windows and Unix where pressing `Ctrl+C` to interrupt a
   command could cause GNU-TK to exit while the interactive shell was still
   running

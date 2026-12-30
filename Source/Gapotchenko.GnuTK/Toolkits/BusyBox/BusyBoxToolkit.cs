@@ -98,7 +98,19 @@ sealed class BusyBoxToolkit(
             return path;
 
         if (HostEnvironment.FilePathFormat == FilePathFormat.Windows)
+        {
             path = path.Replace('/', '\\');
+
+            if (path == "~" || path.StartsWith(@"~\", StringComparison.Ordinal))
+            {
+                string? home = Environment.GetEnvironmentVariable("HOME");
+                if (string.IsNullOrEmpty(home))
+                    home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+                home = home.Replace('/', '\\');
+                path = path.Length == 1 ? home : home.TrimEnd('\\') + path[1..];
+            }
+        }
 
         if (options.HasFlag(ToolkitPathConversionOptions.Absolute))
             path = Path.GetFullPath(path);

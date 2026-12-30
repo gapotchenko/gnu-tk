@@ -17,6 +17,14 @@ if [ "$GNU_TK_HOST_OS" = "windows" ]; then
         echo "Unexpected: $actual"
         exit 2
     fi
+
+    if [ "$GNU_TK_TOOLKIT" = busybox ]; then
+        export HOME='C:/Test Home'
+        [ "$(gnu-tk.sh path -h '~')" = 'C:\Test Home' ]
+        [ "$(gnu-tk.sh path -h -a '~/.config')" = 'C:\Test Home\.config' ]
+        [ "$(gnu-tk.sh path -h '~other/file')" = '~other\file' ]
+        [ "$(gnu-tk.sh path -h 'dir/~/file')" = 'dir\~\file' ]
+    fi
 fi
 
 # Guest -> guest format translation
