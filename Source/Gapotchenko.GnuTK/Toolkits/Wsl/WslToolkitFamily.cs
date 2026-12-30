@@ -32,6 +32,8 @@ sealed class WslToolkitFamily : IToolkitFamily
     public IEnumerable<IToolkit> EnumerateInstalledToolkits() =>
         // GNU-TK supports WSL 2+.
         WslDeployment.EnumerateSetupInstances(ValueInterval.FromInclusive(new Version(2, 0)))
+        // A working WSL setup instance must have installed distributions.
+        .Where(x => x.Distributions.EnumerateInstalled().Any())
         .Take(1)
         .Select(CreateToolkit);
 
