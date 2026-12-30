@@ -5,7 +5,7 @@
 # File introduced by: Oleksiy Gapotchenko
 # Year of introduction: 2025
 
-set dotenv-load := true
+set dotenv-load
 set working-directory := "Source"
 set windows-shell := ["powershell", "-c"]
 set script-interpreter := ["gnu-tk", "-i", "-l", "/bin/sh", "-eu"]

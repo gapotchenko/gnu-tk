@@ -5,8 +5,8 @@
 # File introduced by: Oleksiy Gapotchenko
 # Year of introduction: 2025
 
-set fallback := true
-set dotenv-load := true
+set fallback
+set dotenv-load
 set windows-shell := ["powershell", "-c"]
 set script-interpreter := ["gnu-tk", "-i", "-l", "/bin/sh", "-eu"]
 
