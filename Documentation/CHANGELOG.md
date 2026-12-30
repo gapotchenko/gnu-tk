@@ -6,6 +6,9 @@
 
 Release date: not released yet
 
+- Built-in BusyBox for Windows upgraded to
+  `v1.39.0-FRP-6354-g5f09fb446 (2025-10-27)`
+
 ### GNU-TK 2026.1
 
 Release date: March 2, 2026
@@ -19,7 +22,7 @@ Release date: March 2, 2026
   environments spawned by GNU-TK. Possible values: `windows`, `macos`, `linux`,
   `freebsd`
 - Built-in BusyBox for Windows upgraded to
-  `v1.38.0-FRP-5857-g3681e397f (2025-10-10 08:26:06 UTC)`
+  `v1.38.0-FRP-5857-g3681e397f (2025-10-10)`
 
 ### GNU-TK 2025.9
 
