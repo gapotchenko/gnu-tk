@@ -246,7 +246,7 @@ sealed class Engine
 
         if (!families.Any())
         {
-            if (Strict && ToolkitServices.SupportedToolkitFamilies.Any())
+            if (Strict && ToolkitServices.SupportedToolkitFamilies.Count != 0)
             {
                 Console.WriteLine(
                     """

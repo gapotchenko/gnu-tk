@@ -65,22 +65,22 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="docopt.net" Version="0.8.1" />
-    <PackageReference Include="Gapotchenko.FX" Version="2025.1.25-beta" />
-    <PackageReference Include="Gapotchenko.FX.AppModel.Information" Version="2025.1.25-beta" />
-    <PackageReference Include="Gapotchenko.FX.Collections" Version="2025.1.25-beta" />
-    <PackageReference Include="Gapotchenko.FX.Console" Version="2025.1.25-beta" />
-    <PackageReference Include="Gapotchenko.FX.Data.Archives.Zip" Version="2025.1.25-beta" />
-    <PackageReference Include="Gapotchenko.FX.IO" Version="2025.1.25-beta" />
-    <PackageReference Include="Gapotchenko.FX.Tuples" Version="2025.1.25-beta" />
-    <PackageReference Include="Gapotchenko.Shields.BusyBox.Deployment" Version="2025.1.1-beta" />
-    <PackageReference Include="Gapotchenko.Shields.Cygwin.Deployment" Version="2025.1.4-beta" />
-    <PackageReference Include="Gapotchenko.Shields.Git.Deployment" Version="2025.1.1-beta" />
-    <PackageReference Include="Gapotchenko.Shields.Homebrew.Management" Version="2025.1.3-beta" />
-    <PackageReference Include="Gapotchenko.Shields.Microsoft.Wsl.Deployment" Version="2025.1.3-beta" />
-    <PackageReference Include="Gapotchenko.Shields.Microsoft.Wsl.Runtime" Version="2025.1.3-beta" />
-    <PackageReference Include="Gapotchenko.Shields.MSys2.Deployment" Version="2025.3.3-beta" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Ini" Version="10.0.3" />
+    <PackageReference Include="docopt.net" />
+    <PackageReference Include="Gapotchenko.FX" />
+    <PackageReference Include="Gapotchenko.FX.AppModel.Information" />
+    <PackageReference Include="Gapotchenko.FX.Collections" />
+    <PackageReference Include="Gapotchenko.FX.Console" />
+    <PackageReference Include="Gapotchenko.FX.Data.Archives.Zip" />
+    <PackageReference Include="Gapotchenko.FX.IO" />
+    <PackageReference Include="Gapotchenko.FX.Tuples" />
+    <PackageReference Include="Gapotchenko.Shields.BusyBox.Deployment" />
+    <PackageReference Include="Gapotchenko.Shields.Cygwin.Deployment" />
+    <PackageReference Include="Gapotchenko.Shields.Git.Deployment" />
+    <PackageReference Include="Gapotchenko.Shields.Homebrew.Management" />
+    <PackageReference Include="Gapotchenko.Shields.Microsoft.Wsl.Deployment" />
+    <PackageReference Include="Gapotchenko.Shields.Microsoft.Wsl.Runtime" />
+    <PackageReference Include="Gapotchenko.Shields.MSys2.Deployment" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Ini" />
   </ItemGroup>
 
 </Project>
