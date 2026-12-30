@@ -111,7 +111,7 @@ sealed class GitToolkit(
         else
             shellArguments.AddRange(commandArguments.Select(m_Runtime.AdjustCommandLineArgument));
 
-        return ProcessHelper.Execute(psi);
+        return ProcessHelper.ExecuteCommand(psi);
     }
 
     public IReadOnlyDictionary<string, string?> Environment => field ??= GetEnvironmentCore();

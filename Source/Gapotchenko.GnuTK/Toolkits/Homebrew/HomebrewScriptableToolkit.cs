@@ -70,7 +70,7 @@ sealed class HomebrewScriptableToolkit(
 
         psi.ArgumentList.AddRange(arguments);
 
-        return ProcessHelper.Execute(psi);
+        return ProcessHelper.ExecuteCommand(psi);
     }
 
     void ConfigureEnvironment(

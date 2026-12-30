@@ -111,7 +111,7 @@ sealed class CygwinToolkit(
         else
             shellArguments.AddRange(commandArguments.Select(m_Runtime.AdjustCommandLineArgument));
 
-        return ProcessHelper.Execute(psi);
+        return ProcessHelper.ExecuteCommand(psi);
     }
 
     string GetShellPath()

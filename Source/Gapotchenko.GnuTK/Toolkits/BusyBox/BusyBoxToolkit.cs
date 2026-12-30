@@ -78,7 +78,7 @@ sealed class BusyBoxToolkit(
         busyboxArguments.Add(applet);
         busyboxArguments.AddRange(arguments);
 
-        return ProcessHelper.Execute(psi);
+        return ProcessHelper.ExecuteCommand(psi);
     }
 
     public string ConvertPathToGuestFormat(string path, ToolkitPathConversionOptions options)

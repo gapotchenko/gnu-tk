@@ -70,7 +70,7 @@ sealed class SystemToolkit(SystemToolkitFamily family) : IScriptableToolkit
 
         psi.ArgumentList.AddRange(arguments);
 
-        return ProcessHelper.Execute(psi);
+        return ProcessHelper.ExecuteCommand(psi);
     }
 
     public string ConvertPathToGuestFormat(string path, ToolkitPathConversionOptions options) =>

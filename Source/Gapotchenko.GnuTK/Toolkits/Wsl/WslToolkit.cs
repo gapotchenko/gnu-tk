@@ -101,7 +101,7 @@ sealed class WslToolkit(WslToolkitFamily family, IWslSetupInstance setupInstance
 
         wslArguments.AddRange(commandArguments);
 
-        return ProcessHelper.Execute(psi);
+        return ProcessHelper.ExecuteCommand(psi);
     }
 
     static void WriteEnvironmentScript(TextWriter writer, IReadOnlyDictionary<string, string?> environment)
@@ -231,7 +231,7 @@ sealed class WslToolkit(WslToolkitFamily family, IWslSetupInstance setupInstance
 
         var output = new StringWriter();
 
-        int exitCode = ProcessHelper.Execute(psi, output);
+        int exitCode = ProcessHelper.ExecuteApplet(psi, output);
         if (exitCode != 0)
             return path;
 

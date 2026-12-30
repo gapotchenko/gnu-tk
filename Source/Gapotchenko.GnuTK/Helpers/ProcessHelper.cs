@@ -11,7 +11,7 @@ namespace Gapotchenko.GnuTK.Helpers;
 
 static class ProcessHelper
 {
-    public static int Execute(ProcessStartInfo psi)
+    public static int ExecuteCommand(ProcessStartInfo psi)
     {
         // Keyboard signals can reach both GNU-TK and its child on a shared Windows
         // console or in the same foreground process group on Unix. Let the child handle them.
@@ -22,6 +22,7 @@ static class ProcessHelper
             Process.Start(psi) ??
             throw new InvalidOperationException(DiagnosticMessages.CannotStartProcess(psi.FileName));
         process.WaitForExit();
+
         return process.ExitCode;
     }
 
@@ -30,7 +31,7 @@ static class ProcessHelper
         context.Cancel = true;
     }
 
-    public static int Execute(ProcessStartInfo psi, TextWriter output)
+    public static int ExecuteApplet(ProcessStartInfo psi, TextWriter output)
     {
         psi.RedirectStandardOutput = true;
 

@@ -84,7 +84,7 @@ class CygwinRuntime(Func<string, string> getToolPath) :
 
         var output = new StringWriter();
 
-        int exitCode = ProcessHelper.Execute(psi, output);
+        int exitCode = ProcessHelper.ExecuteApplet(psi, output);
         if (exitCode != 0)
             return path;
 
