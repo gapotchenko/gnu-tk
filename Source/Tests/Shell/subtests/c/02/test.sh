@@ -21,16 +21,20 @@ if [ "$GNU_TK_HOST_OS" = "windows" ]; then
     if [ "$GNU_TK_TOOLKIT" = busybox ]; then
         export HOME='C:/Test Home'
         [ "$(gnu-tk.sh path -h '~')" = 'C:\Test Home' ]
+        # Pass the literal tilde so GNU-TK performs the expansion.
+        # shellcheck disable=SC2088
         [ "$(gnu-tk.sh path -h -a '~/.config')" = 'C:\Test Home\.config' ]
         [ "$(gnu-tk.sh path -h '~other/file')" = '~other\file' ]
         [ "$(gnu-tk.sh path -h 'dir/~/file')" = 'dir\~\file' ]
     fi
-elif [ "$GNU_TK_HOST_OS" = linux ] && [ -n "${WSL_DISTRO_NAME:-}" ]; then
-    # Native GNU-TK inside WSL maps paths to the Windows host and back.
-    host_path=$(wslpath -w /tmp)
-    [ "$(gnu-tk.sh path -h /tmp)" = "$host_path" ]
-    [ "$(gnu-tk.sh path -g "$host_path")" = /tmp ]
-    [ "$(gnu-tk.sh path -g -a /tmp)" = /tmp ]
+elif [ "$GNU_TK_HOST_OS" = linux ]; then
+    if [ -n "${WSL_DISTRO_NAME:-}" ]; then
+        # Native GNU-TK inside WSL maps paths to the Windows host and back.
+        host_path=$(wslpath -w /tmp)
+        [ "$(gnu-tk.sh path -h /tmp)" = "$host_path" ]
+        [ "$(gnu-tk.sh path -g "$host_path")" = /tmp ]
+        [ "$(gnu-tk.sh path -g -a /tmp)" = /tmp ]
+    fi
 fi
 
 # Guest -> guest format translation
