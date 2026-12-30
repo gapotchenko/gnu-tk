@@ -8,6 +8,8 @@
 using Gapotchenko.FX.Collections.Generic;
 using Gapotchenko.GnuTK.Diagnostics;
 using Gapotchenko.GnuTK.Helpers;
+using Gapotchenko.GnuTK.Toolkits.Wsl;
+using Gapotchenko.Shields.Microsoft.Wsl.Runtime;
 
 namespace Gapotchenko.GnuTK.Toolkits.System;
 
@@ -79,5 +81,6 @@ sealed class SystemToolkit(SystemToolkitFamily family) : IScriptableToolkit
     public string ConvertPathToHostFormat(string path, ToolkitPathConversionOptions options) =>
         m_Runtime.ConvertPathToHostFormat(path, options);
 
-    static ToolkitRuntime m_Runtime => NativeToolkitRuntime.Instance;
+    static ToolkitRuntime m_Runtime { get; } =
+        WslRuntime.RunningInstance is null ? NativeToolkitRuntime.Instance : new WslToolkitRuntime();
 }

@@ -5,7 +5,6 @@
 - Setup for Windows does not provide a choice to do a per-user installation (as
   opposed to the per-machine installation scope)
 - GNU-TK installation via HTTPS script is not implemented
-- Path translation does not work when used within WSL guest system
 
 ## Possible Features
 

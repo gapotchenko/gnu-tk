@@ -6,7 +6,6 @@
 // Year of introduction: 2025
 
 using Gapotchenko.FX.Collections.Generic;
-using Gapotchenko.FX.IO;
 using Gapotchenko.GnuTK.Diagnostics;
 using Gapotchenko.GnuTK.Helpers;
 using Gapotchenko.Shields.Microsoft.Wsl.Deployment;
@@ -57,7 +56,7 @@ sealed class WslToolkit(WslToolkitFamily family, IWslSetupInstance setupInstance
     {
         return ExecuteShell(
             "exec sh \"$(wslpath \"$0\")\" \"$@\"",
-            [NormalizePath(path), .. arguments],
+            [WslToolkitRuntime.NormalizePath(path), .. arguments],
             environment,
             null);
     }
@@ -73,7 +72,7 @@ sealed class WslToolkit(WslToolkitFamily family, IWslSetupInstance setupInstance
         var psi = new ProcessStartInfo
         {
             FileName = wslPath,
-            WorkingDirectory = NormalizePath(Directory.GetCurrentDirectory())
+            WorkingDirectory = WslToolkitRuntime.NormalizePath(Directory.GetCurrentDirectory())
         };
 
         var processEnvironment = psi.Environment;
@@ -161,82 +160,13 @@ sealed class WslToolkit(WslToolkitFamily family, IWslSetupInstance setupInstance
         }
     }
 
-    public string ConvertPathToGuestFormat(string path, ToolkitPathConversionOptions options)
-    {
-        if (path.Length == 0)
-            return path;
-        else
-            return ConvertPathToGuestFormatCore(path, options);
-    }
+    public string ConvertPathToGuestFormat(string path, ToolkitPathConversionOptions options) =>
+        Runtime.ConvertPathToGuestFormat(path, options);
 
-    public string ConvertPathToHostFormat(string path, ToolkitPathConversionOptions options)
-    {
-        if (path.Length == 0)
-            return path;
+    public string ConvertPathToHostFormat(string path, ToolkitPathConversionOptions options) =>
+        Runtime.ConvertPathToHostFormat(path, options);
 
-        // Check if the path is already a Windows path.
-        // (The only possible WSL host is Windows.)
-        if (path.Length >= 2 && path[1] == ':' && char.IsAsciiLetter(path[0]))
-        {
-            // Handle it here because 'wslpath' produces bad results (in WSL 2.6.3.0 at least).
-
-            path = path.Replace('/', '\\');
-
-            if (options.HasFlag(ToolkitPathConversionOptions.Absolute))
-            {
-                if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-                    path = Path.GetFullPath(path);
-                else
-                    path = ConvertPathToHostFormatCore(ConvertPathToGuestFormatCore(path, options), options);
-            }
-
-            return path;
-        }
-
-        return ConvertPathToHostFormatCore(path, options);
-    }
-
-    string ConvertPathToGuestFormatCore(string path, ToolkitPathConversionOptions options)
-    {
-        return ConvertPath(["-u"], NormalizePath(path), options);
-    }
-
-    string ConvertPathToHostFormatCore(string path, ToolkitPathConversionOptions options)
-    {
-        return ConvertPath(["-w"], path, options);
-    }
-
-    string ConvertPath(IList<string> args, string path, ToolkitPathConversionOptions options)
-    {
-        if (options.HasFlag(ToolkitPathConversionOptions.Absolute))
-            args.Add("-a");
-        return WslPath(args, path);
-    }
-
-    string WslPath(IEnumerable<string> args, string path)
-    {
-        string toolPath = GetWslPath();
-
-        var psi = new ProcessStartInfo
-        {
-            FileName = toolPath,
-            WorkingDirectory = NormalizePath(Directory.GetCurrentDirectory())
-        };
-
-        var toolArgs = psi.ArgumentList;
-        toolArgs.Add("--exec");
-        toolArgs.Add("wslpath");
-        toolArgs.AddRange(args);
-        toolArgs.Add(path);
-
-        var output = new StringWriter();
-
-        int exitCode = ProcessHelper.ExecuteApplet(psi, output);
-        if (exitCode != 0)
-            return path;
-
-        return output.ToString();
-    }
+    WslToolkitRuntime Runtime => new(GetWslPath);
 
     string GetWslPath()
     {
@@ -245,19 +175,5 @@ sealed class WslToolkit(WslToolkitFamily family, IWslSetupInstance setupInstance
         if (!File.Exists(wslPath))
             throw new ProgramException(DiagnosticMessages.ModuleNotFound(fileName));
         return wslPath;
-    }
-
-    static string NormalizePath(string path)
-    {
-        // WSL cannot map paths on substituted drives (as of v2.5.7.0).
-        if (PathUtil.IsSubstitutedPath(path))
-        {
-            // Workaround that by explicitly mapping such a path to the real path.
-            return FileSystem.GetRealPath(path);
-        }
-        else
-        {
-            return path;
-        }
     }
 }

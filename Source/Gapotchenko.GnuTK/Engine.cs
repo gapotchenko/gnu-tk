@@ -485,7 +485,7 @@ sealed class Engine
             {
                 return true;
             }
-            else if (HostEnvironment.FilePathFormat == FilePathFormat.Windows)
+            else if (HostEnvironment.FilePathFormat == FilePathFormat.Windows || WslRuntime.RunningInstance != null)
             {
                 return path.ContainsAny(['/', '~']);
             }
@@ -535,7 +535,7 @@ sealed class Engine
             {
                 return true;
             }
-            else if (HostEnvironment.FilePathFormat == FilePathFormat.Windows)
+            else if (HostEnvironment.FilePathFormat == FilePathFormat.Windows || WslRuntime.RunningInstance != null)
             {
                 return
                     path.Length >= 2 && path[1] == ':' && char.IsAsciiLetter(path[0]) ||
