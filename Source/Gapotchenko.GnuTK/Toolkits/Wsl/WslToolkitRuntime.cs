@@ -67,6 +67,7 @@ sealed class WslToolkitRuntime(Func<string>? getWslPath = null) : ToolkitRuntime
     string ConvertPath(string format, string path, ToolkitPathConversionOptions options)
     {
         var psi = new ProcessStartInfo();
+        var args = psi.ArgumentList;
 
         if (getWslPath is null)
         {
@@ -76,14 +77,16 @@ sealed class WslToolkitRuntime(Func<string>? getWslPath = null) : ToolkitRuntime
         {
             psi.FileName = getWslPath();
             psi.WorkingDirectory = NormalizePath(Directory.GetCurrentDirectory());
-            psi.ArgumentList.Add("--exec");
-            psi.ArgumentList.Add("wslpath");
+            args.Add("--exec");
+            args.Add("wslpath");
         }
 
-        psi.ArgumentList.Add(format);
+        args.Add(format);
         if (options.HasFlag(ToolkitPathConversionOptions.Absolute))
-            psi.ArgumentList.Add("-a");
-        psi.ArgumentList.Add(path);
+            args.Add("-a");
+
+        args.Add("--");
+        args.Add(path);
 
         var output = new StringWriter();
 

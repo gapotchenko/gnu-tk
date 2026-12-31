@@ -80,6 +80,7 @@ class CygwinRuntime(Func<string, string> getToolPath) :
 
         var toolArgs = psi.ArgumentList;
         toolArgs.AddRange(args);
+        toolArgs.Add("--");
         toolArgs.Add(path);
 
         var output = new StringWriter();

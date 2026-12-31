@@ -9,6 +9,16 @@ set -eu
 
 echo "Test C02"
 
+# A leading dash belongs to the file name, even when it matches a converter option.
+for direction in -h -g; do
+    expected=$(gnu-tk.sh path "$direction" -a ./--help)
+    actual=$(gnu-tk.sh path "$direction" -a -- --help)
+    if [ "$actual" != "$expected" ]; then
+        echo "Unexpected $direction: $actual"
+        exit 2
+    fi
+done
+
 if [ "$GNU_TK_HOST_OS" = "windows" ]; then
     # Host -> host format translation
     expected='C:\Phony'
