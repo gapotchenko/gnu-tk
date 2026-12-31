@@ -17,7 +17,7 @@ jobs:
         os: [ubuntu-22.04, ubuntu-22.04-arm, windows-2025, macos-latest]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Avoid wasting type on updating man pages which are not used anyway
       - run: sudo rm -f /var/lib/man-db/auto-update
@@ -32,7 +32,7 @@ jobs:
 
       - name: Setup Cygwin
         if: runner.os == 'Windows'
-        uses: cygwin/cygwin-install-action@v6
+        uses: cygwin/cygwin-install-action@v7
 
       - name: Setup GNU
         if: runner.os == 'macOS'
@@ -75,7 +75,7 @@ jobs:
           GP_OSS_PROJECT_DEV_URL: ${{ secrets.GP_OSS_PROJECT_DEV_URL }}
         run: just platform-build
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: gnu-tk-artifacts-${{ matrix.os }}
           path: |
@@ -92,7 +92,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Avoid wasting time on updating man pages which are not used anyway
       - run: sudo rm -f /var/lib/man-db/auto-update
@@ -117,7 +117,7 @@ jobs:
       - name: Publish artifacts
         run: just publish
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: Source
           merge-multiple: true
@@ -125,7 +125,7 @@ jobs:
       - name: Publish platform-dependent artifacts
         run: just platform-publish
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: gnu-tk-artifacts-publish
           path: |
