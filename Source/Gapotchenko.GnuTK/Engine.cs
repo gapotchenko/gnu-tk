@@ -13,6 +13,7 @@ using Gapotchenko.GnuTK.Hosting;
 using Gapotchenko.GnuTK.IO;
 using Gapotchenko.GnuTK.Toolkits;
 using Gapotchenko.Shields.Microsoft.Wsl.Runtime;
+using System.Text;
 
 namespace Gapotchenko.GnuTK;
 
@@ -69,7 +70,24 @@ sealed class Engine
     /// <returns>The exit code.</returns>
     public int ExecuteShellCommandLine(IReadOnlyList<string> arguments)
     {
-        return ExecuteShellCommand("\"$0\" \"$@\"", arguments);
+        if (!arguments.Any(HasWildcards))
+            return ExecuteShellCommand("\"$0\" \"$@\"", arguments);
+
+        // Expand patterns in the guest shell after path translation. An empty IFS
+        // prevents word splitting, and quoting the other arguments preserves empty
+        // strings. Only positional references are inserted into the shell code.
+        var command = new StringBuilder("IFS=; set --");
+        for (int i = 0; i < arguments.Count; ++i)
+        {
+            if (HasWildcards(arguments[i]))
+                command.Append(" ${").Append(i).Append('}');
+            else
+                command.Append(" \"${").Append(i).Append("}\"");
+        }
+        command.Append("; unset IFS; \"$@\"");
+        return ExecuteShellCommand(command.ToString(), arguments);
+
+        static bool HasWildcards(string argument) => argument.AsSpan().IndexOfAny('*', '?', '[') >= 0;
     }
 
     /// <summary>

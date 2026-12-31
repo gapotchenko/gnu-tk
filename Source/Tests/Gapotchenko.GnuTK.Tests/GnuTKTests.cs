@@ -42,7 +42,7 @@ public class GnuTKTests
         string[] values =
         [
             @"a\b", @"a\b c", @"a\\b", @"a\\b c", @"end\", @"end \", "a\\\"b", "a'b", "",
-            "run-tests.*", "run-tests.s?"
+            "unmatched-*.xyz", "unmatched-?.xyz"
         ];
         var psi = new ProcessStartInfo
         {
@@ -61,6 +61,38 @@ public class GnuTKTests
 
         Assert.AreEqual(0, process.ExitCode);
         Assert.AreEqual(string.Concat(values.Select(value => $"<{value}>")), actual);
+    }
+
+    [TestMethod]
+    [DynamicData(nameof(GnuTK_TestData_Toolkits))]
+    public void GnuTK_CommandLineWildcards(string toolkit)
+    {
+        var directory = Directory.CreateTempSubdirectory("gnu-tk ");
+        try
+        {
+            var data = directory.CreateSubdirectory("data files");
+            foreach (string name in new[] { "_a.txt", "_two words.txt", "other.txt" })
+                File.WriteAllText(Path.Combine(data.FullName, name), string.Empty);
+
+            using var output = new StringWriter();
+            int exitCode = ShellServices.ExecuteProcess(
+                TestServices.ToolPath,
+                [
+                    "-t", toolkit, "-l", "printf", "<%s>",
+                    "data files/_*", "", "two words", "data files/_?.txt", "data files/[op]*", "no match.*"
+                ],
+                workingDirectory: directory.FullName,
+                output: output);
+
+            Assert.AreEqual(0, exitCode);
+            Assert.AreEqual(
+                "<data files/_a.txt><data files/_two words.txt><><two words><data files/_a.txt><data files/other.txt><no match.*>",
+                output.ToString().TrimEnd());
+        }
+        finally
+        {
+            DeleteWorkingDirectory(directory);
+        }
     }
 
     [TestMethod]
@@ -406,18 +438,23 @@ public class GnuTKTests
         }
         finally
         {
-            // WSL can briefly retain the working directory after wsl.exe exits.
-            for (int attempt = 0; ; ++attempt)
+            DeleteWorkingDirectory(directory);
+        }
+    }
+
+    static void DeleteWorkingDirectory(DirectoryInfo directory)
+    {
+        // WSL can briefly retain the working directory after wsl.exe exits.
+        for (int attempt = 0; ; ++attempt)
+        {
+            try
             {
-                try
-                {
-                    directory.Delete(true);
-                    break;
-                }
-                catch (IOException e) when (e.HResult == unchecked((int)0x80070020) && attempt < 10)
-                {
-                    Thread.Sleep(50);
-                }
+                directory.Delete(true);
+                break;
+            }
+            catch (IOException e) when (e.HResult == unchecked((int)0x80070020) && attempt < 10)
+            {
+                Thread.Sleep(50);
             }
         }
     }
