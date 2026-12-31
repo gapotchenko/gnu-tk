@@ -27,7 +27,7 @@ pack_windows() {
     output_file_name="$(get_output_file_name "$version" "$platform").msi"
 
     echo "$output_file_name"
-    cp -l "$repoPath/Source/Deployment/Setup/MSI/bin/$arch/Release/$lang/Gapotchenko.GnuTK.Setup.Msi.msi" "bin/$output_file_name"
+    cp -l "$repoPath/Source/Deployment/Setup/MSI/bin/$arch/Release/$lang/Gapotchenko.GnuTK.Deployment.Setup.Msi.msi" "bin/$output_file_name"
 }
 
 # -----------------------------------------------------------------------------
