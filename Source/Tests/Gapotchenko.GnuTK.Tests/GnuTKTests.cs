@@ -285,7 +285,6 @@ public class GnuTKTests
     }
 
     [TestMethod]
-    [OSCondition(OperatingSystems.Windows)]
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_HostFilePaths(string toolkit)
     {
@@ -295,16 +294,24 @@ public class GnuTKTests
             // Distinguish the local script from the guest's echo and shell options.
             string script = Path.Combine(directory.FullName, "echo");
             File.WriteAllText(script, "#!/bin/sh\nexit 37\n");
+            if (!OperatingSystem.IsWindows())
+                File.SetUnixFileMode(script, UnixFileMode.UserRead | UnixFileMode.UserExecute);
             File.Copy(script, Path.Combine(directory.FullName, "--help"));
+            File.Copy(script, Path.Combine(directory.FullName, "-"));
 
             Check("-x", "echo");
             Check("-x", "./echo");
+            Check("-x", "-");
+            Check("-x", "./-");
             Check("-f", "--help");
 
-            // A leading slash selects the root of the current Windows drive.
-            string rootedPath = "/" + Path.GetRelativePath(Path.GetPathRoot(script)!, script).Replace('\\', '/');
-            Check("-x", rootedPath);
-            Check("-f", rootedPath);
+            if (OperatingSystem.IsWindows())
+            {
+                // A leading slash selects the root of the current Windows drive.
+                string rootedPath = "/" + Path.GetRelativePath(Path.GetPathRoot(script)!, script).Replace('\\', '/');
+                Check("-x", rootedPath);
+                Check("-f", rootedPath);
+            }
 
             void Check(string mode, string path) =>
                 Assert.AreEqual(

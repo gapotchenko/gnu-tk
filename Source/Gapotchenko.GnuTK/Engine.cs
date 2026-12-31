@@ -129,7 +129,7 @@ sealed class Engine
         var toolkit = GetToolkit();
 
         return toolkit.ExecuteFile(
-            path is "-" ? "/dev/stdin" : TranslateFilePath(toolkit, path),
+            TranslateFilePath(toolkit, path),
             PrepareCommandArguments(toolkit, arguments),
             GetToolkitExecutionEnvironment(),
             GetToolkitExecutionOptions());
