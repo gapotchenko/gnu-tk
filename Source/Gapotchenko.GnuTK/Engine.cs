@@ -99,16 +99,23 @@ sealed class Engine
     /// <returns>The exit code.</returns>
     public int ExecuteShellFile(string path, IReadOnlyList<string> arguments)
     {
-        var toolkit = GetToolkit();
-
         if (path is "-")
-            path = "/dev/stdin";
-
-        return toolkit.ExecuteShellFile(
-            path,
-            PrepareCommandArguments(toolkit, arguments),
-            GetToolkitExecutionEnvironment(),
-            GetToolkitExecutionOptions());
+        {
+            // Read the pipe directly: /dev/stdin cannot always be reopened or mapped
+            // into the guest. The first argument to sh -c supplies $0, not $1.
+            return ExecuteShellCommand(
+                "exec sh -s -- \"$@\"",
+                ["sh", .. arguments]);
+        }
+        else
+        {
+            var toolkit = GetToolkit();
+            return toolkit.ExecuteShellFile(
+                path,
+                PrepareCommandArguments(toolkit, arguments),
+                GetToolkitExecutionEnvironment(),
+                GetToolkitExecutionOptions());
+        }
     }
 
     /// <summary>

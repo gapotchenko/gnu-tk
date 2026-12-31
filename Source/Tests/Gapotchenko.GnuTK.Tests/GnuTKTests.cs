@@ -48,6 +48,32 @@ public class GnuTKTests
 
     [TestMethod]
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
+    public void GnuTK_ScriptFromStandardInput(string toolkit)
+    {
+        var psi = new ProcessStartInfo
+        {
+            FileName = TestServices.ToolPath,
+            ArgumentList = { "-t", toolkit, "-f", "-", "--help", "two words", "" },
+            CreateNoWindow = true,
+            RedirectStandardInput = true,
+            RedirectStandardOutput = true
+        };
+
+        using var process = Process.Start(psi) ?? throw new InvalidOperationException("Cannot start GNU-TK.");
+        using (var input = process.StandardInput)
+        {
+            input.Write("printf '<%s>' \"$#\" \"$@\"\n");
+            input.Write("exit 37\n");
+        }
+        string output = process.StandardOutput.ReadToEnd();
+        process.WaitForExit();
+
+        Assert.AreEqual(37, process.ExitCode);
+        Assert.AreEqual("<3><--help><two words><>", output);
+    }
+
+    [TestMethod]
+    [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_Toolkit_ShellTests(string toolkit)
     {
         string directoryPath = Path.Combine(TestServices.BasePath, "Tests", "Shell");

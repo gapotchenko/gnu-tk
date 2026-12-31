@@ -6,6 +6,8 @@
 
 Release date: not released yet
 
+- Fixed an issue on Windows where `gnu-tk -f -` failed to run scripts piped
+  through standard input when using Git, Cygwin, MSYS2, or WSL
 - Fixed issues where MSYS2, Cygwin, and Git shells could display non-ASCII
   characters as escape sequences while typing, and Backspace in WSL could delete
   only part of a UTF-8 character
