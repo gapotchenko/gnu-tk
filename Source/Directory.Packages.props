@@ -15,12 +15,12 @@
     <PackageVersion Include="Gapotchenko.Shields.Cygwin.Deployment" Version="2026.1.1" />
     <PackageVersion Include="Gapotchenko.Shields.Git.Deployment" Version="2026.1.1" />
     <PackageVersion Include="Gapotchenko.Shields.Homebrew.Management" Version="2026.1.1" />
-    <PackageVersion Include="Gapotchenko.Shields.Microsoft.Wsl.Deployment" Version="2026.1.1" />
-    <PackageVersion Include="Gapotchenko.Shields.Microsoft.Wsl.Runtime" Version="2026.1.1" />
+    <PackageVersion Include="Gapotchenko.Shields.Microsoft.Wsl.Deployment" Version="2026.1.2" />
+    <PackageVersion Include="Gapotchenko.Shields.Microsoft.Wsl.Runtime" Version="2026.1.2" />
     <PackageVersion Include="Gapotchenko.Shields.MSys2.Deployment" Version="2026.1.1" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Ini" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Ini" Version="11.0.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.303" />
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
     <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
     <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
     <PackageVersion Include="System.CommandLine" Version="3.0.1" />
