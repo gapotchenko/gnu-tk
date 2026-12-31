@@ -99,6 +99,18 @@ static class ToolkitEnvironment
         }
     }
 
+    public static void SetDefaultCharacterLocale(IDictionary<string, string?> environment, string locale)
+    {
+        // Readline can display UTF-8 input as octal escapes unless the character
+        // locale is explicit. Respect the user's locale in POSIX precedence order.
+        if (string.IsNullOrEmpty(environment.GetValueOrDefault("LC_ALL")) &&
+            string.IsNullOrEmpty(environment.GetValueOrDefault("LC_CTYPE")) &&
+            string.IsNullOrEmpty(environment.GetValueOrDefault("LANG")))
+        {
+            environment["LC_CTYPE"] = locale;
+        }
+    }
+
     public static void PrependPaths(
         IDictionary<string, string?> environment,
         params IEnumerable<string?> paths)

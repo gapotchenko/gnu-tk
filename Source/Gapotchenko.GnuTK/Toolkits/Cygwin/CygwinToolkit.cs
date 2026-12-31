@@ -137,6 +137,8 @@ sealed class CygwinToolkit(
 
     void ConfigureShellEnvironment(IDictionary<string, string?> environment)
     {
+        ToolkitEnvironment.SetDefaultCharacterLocale(environment, "C.UTF-8");
+
         // Cygwin will not do 'cd "${HOME}"' if 'CHERE_INVOKING' environment variable is defined.
         environment["CHERE_INVOKING"] = "1";
 

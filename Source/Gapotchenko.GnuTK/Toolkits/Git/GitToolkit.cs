@@ -75,6 +75,7 @@ sealed class GitToolkit(
 
         var processEnvironment = psi.Environment;
         ToolkitEnvironment.CombineWith(processEnvironment, environment);
+        ConfigureShellEnvironment(processEnvironment);
 
         // Launch the shell in POSIX mode to discourage usage of non-standard features.
         // This also makes a shell to start a lot faster.
@@ -125,6 +126,11 @@ sealed class GitToolkit(
             environment["PATH"] = binPath;
 
         return environment;
+    }
+
+    static void ConfigureShellEnvironment(IDictionary<string, string?> environment)
+    {
+        ToolkitEnvironment.SetDefaultCharacterLocale(environment, "C.UTF-8");
     }
 
     public string ConvertPathToGuestFormat(string path, ToolkitPathConversionOptions options) =>

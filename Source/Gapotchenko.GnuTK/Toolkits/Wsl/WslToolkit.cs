@@ -88,6 +88,10 @@ sealed class WslToolkit(WslToolkitFamily family, IWslSetupInstance setupInstance
 
         var commandBuilder = new StringBuilder();
 
+        // WSL terminals can default to byte-wise erase. Let the terminal driver
+        // erase a complete UTF-8 character on Backspace when supported.
+        commandBuilder.Append("[ -t 0 ] && stty iutf8 2>/dev/null || :;");
+
         var environmentScriptWriter = new StringWriter();
         WriteEnvironmentScript(environmentScriptWriter, TranslateEnvironment(processEnvironment.AsReadOnly()));
         string environmentScript = environmentScriptWriter.ToString();

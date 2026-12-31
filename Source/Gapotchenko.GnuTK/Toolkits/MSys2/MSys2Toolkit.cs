@@ -178,6 +178,8 @@ sealed class MSys2Toolkit(
 
     static void ConfigureShellEnvironment(IDictionary<string, string?> environment)
     {
+        ToolkitEnvironment.SetDefaultCharacterLocale(environment, "C.UTF-8");
+
         // MSYS2 will not do 'cd "${HOME}"' if 'CHERE_INVOKING' environment variable is defined.
         environment["CHERE_INVOKING"] = "1";
 

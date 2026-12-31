@@ -6,6 +6,9 @@
 
 Release date: not released yet
 
+- Fixed issues where MSYS2, Cygwin, and Git shells could display non-ASCII
+  characters as escape sequences while typing, and Backspace in WSL could delete
+  only part of a UTF-8 character
 - Fixed an issue where `gnu-tk path` failed to translate paths between Windows
   and Linux when run inside WSL
 - Fixed an issue where `gnu-tk path -h` failed to expand a leading `~` to the
