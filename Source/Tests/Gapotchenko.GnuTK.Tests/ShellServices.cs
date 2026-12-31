@@ -17,12 +17,14 @@ static class ShellServices
         string? workingDirectory = null,
         IReadOnlyDictionary<string, string?>? environment = null,
         TextWriter? output = null,
-        TextWriter? error = null)
+        TextWriter? error = null,
+        string? input = null)
     {
         var psi = new ProcessStartInfo
         {
             FileName = filePath,
             CreateNoWindow = true,
+            RedirectStandardInput = input != null,
             RedirectStandardOutput = true,
             RedirectStandardError = true
         };
@@ -49,13 +51,19 @@ static class ShellServices
         process.BeginOutputReadLine();
         process.BeginErrorReadLine();
 
+        if (input != null)
+        {
+            using var writer = process.StandardInput;
+            writer.Write(input);
+        }
+
         process.WaitForExit();
         return process.ExitCode;
     }
 
-    static void Process_DataReceived(TextWriter textWriter, DataReceivedEventArgs e)
+    static void Process_DataReceived(TextWriter writer, DataReceivedEventArgs e)
     {
         if (e.Data is { } data)
-            textWriter.WriteLine(data);
+            writer.WriteLine(data);
     }
 }

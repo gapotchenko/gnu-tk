@@ -151,6 +151,31 @@ public class GnuTKTests
 
     [TestMethod]
     [OSCondition(OperatingSystems.Windows)]
+    public void GnuTK_Wsl_LiteralArguments()
+    {
+        const string toolkit = "wsl";
+
+        if (!TestServices.EnumerateToolkits().Contains(toolkit))
+            Assert.Inconclusive("WSL is unavailable.");
+
+        // The sed expression looks like a drive-relative path. Probing it must
+        // neither consume sed's input nor produce diagnostics.
+        using var output = new StringWriter();
+        using var error = new StringWriter();
+        int exitCode = ShellServices.ExecuteProcess(
+            TestServices.ToolPath,
+            ["-t", toolkit, "-l", "sed", "s:a:b:"],
+            output: output,
+            error: error,
+            input: "abc\n");
+
+        Assert.AreEqual(0, exitCode);
+        Assert.AreEqual("bbc", output.ToString().TrimEnd());
+        Assert.AreEqual(string.Empty, error.ToString());
+    }
+
+    [TestMethod]
+    [OSCondition(OperatingSystems.Windows)]
     public void GnuTK_WslPathTranslation()
     {
         if (!TestServices.EnumerateToolkits().Contains("wsl"))

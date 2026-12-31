@@ -6,6 +6,9 @@
 
 Release date: not released yet
 
+- Fixed an issue where automatic path translation for WSL could consume piped
+  input before the command started or print spurious `wslpath` errors for
+  arguments such as `a:b`
 - Fixed an issue where Git, Cygwin, and MSYS2 on Windows could expand wildcards
   such as `*` and `?` during path translation in `gnu-tk path` and `gnu-tk -l`
 - Fixed an issue where `gnu-tk -x` on Unix could report an internal error when

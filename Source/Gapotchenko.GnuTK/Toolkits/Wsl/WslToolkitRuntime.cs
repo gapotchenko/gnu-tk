@@ -98,10 +98,13 @@ sealed class WslToolkitRuntime(Func<string>? getWslPath = null) : ToolkitRuntime
 
         var output = new StringWriter();
 
-        int exitCode = ProcessHelper.ExecuteApplet(psi, output);
+        // Ordinary arguments such as "a:b" can look like drive-relative paths.
+        // A failed conversion probe should be silent when we keep the argument.
+        bool bestEffort = options.HasFlag(ToolkitPathConversionOptions.BestEffort);
+        int exitCode = ProcessHelper.ExecuteApplet(psi, output, bestEffort ? TextWriter.Null : null);
         if (exitCode != 0)
         {
-            if (options.HasFlag(ToolkitPathConversionOptions.BestEffort))
+            if (bestEffort)
                 return path;
 
             throw new DiagnosticException(DiagnosticMessages.PathTranslationError(path), DiagnosticCode.PathTranslationError);
