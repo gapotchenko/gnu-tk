@@ -34,6 +34,10 @@ static class ProcessHelper
     public static int ExecuteApplet(ProcessStartInfo psi, TextWriter output)
     {
         psi.RedirectStandardOutput = true;
+#if NET11_0_OR_GREATER
+        if (OperatingSystem.IsWindows() || OperatingSystem.IsLinux())
+            psi.KillOnParentExit = true;
+#endif
 
         using var process =
             Process.Start(psi) ??

@@ -10,7 +10,7 @@ set working-directory := "Source"
 set windows-shell := ["powershell", "-c"]
 set script-interpreter := ["gnu-tk", "-i", "-l", "/bin/sh", "-eu"]
 
-dotnet-tfm := "net10.0"
+dotnet-tfm := "net11.0"
 
 # -----------------------------------------------------------------------------
 

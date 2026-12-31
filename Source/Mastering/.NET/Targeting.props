@@ -2,9 +2,9 @@
 
   <!-- Target Frameworks -->
   <PropertyGroup>
-    <MinimalTargetFramework>net8.0</MinimalTargetFramework>
-    <MainTargetFramework>net10.0</MainTargetFramework>
-    <DefaultTargetFrameworks>$(MinimalTargetFramework);net9.0;$(MainTargetFramework)</DefaultTargetFrameworks>
+    <MinimalTargetFramework>net10.0</MinimalTargetFramework>
+    <MainTargetFramework>net11.0</MainTargetFramework>
+    <DefaultTargetFrameworks>$(MinimalTargetFramework);$(MainTargetFramework)</DefaultTargetFrameworks>
   </PropertyGroup>
 
   <!-- Using a condition to avoid poisoning of WiX Toolset projects. -->
