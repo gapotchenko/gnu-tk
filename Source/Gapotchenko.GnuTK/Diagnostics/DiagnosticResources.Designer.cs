@@ -106,6 +106,15 @@ namespace Gapotchenko.GnuTK.Diagnostics {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid value &apos;{0}&apos; in {1} environment variable. Expected {2}..
+        /// </summary>
+        internal static string InvalidValueXInYEnvironmentVariableExpectedZ {
+            get {
+                return ResourceManager.GetString("InvalidValueXInYEnvironmentVariableExpectedZ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Missing program arguments..
         /// </summary>
         internal static string MissingProgramArguments {

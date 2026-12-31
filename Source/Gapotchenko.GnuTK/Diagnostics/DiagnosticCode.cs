@@ -22,5 +22,6 @@ enum DiagnosticCode
     ConfigurationFileLoadError = 5,
     BuiltInToolkitDirectoryNotFound = 6,
     PathTranslationError = 7,
-    ProcessStartError = 8
+    ProcessStartError = 8,
+    InvalidEnvironmentVariableValue = 9
 }

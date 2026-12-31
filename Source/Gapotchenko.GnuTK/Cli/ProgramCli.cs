@@ -264,21 +264,27 @@ sealed class ProgramCli
         static IReadOnlyList<ToolkitIsolation>? GetIsolationLevels(bool integrated)
         {
             if (integrated)
-            {
                 return [ToolkitIsolation.None];
-            }
-            else if (Environment.GetEnvironmentVariable("GNU_TK_ISOLATION") is [_, ..] isolation)
-            {
-                return [.. isolation
-                    .Split(
-                        [',', ';'],
-                        StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                    .Select(x => ToolkitIsolationFormatter.Parse(x))];
-            }
-            else
-            {
+
+            const string variable = "GNU_TK_ISOLATION";
+            string[]? names =
+                Environment.GetEnvironmentVariable(variable)
+                ?.Split([',', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            if (names is null or [])
                 return null;
+
+            var levels = new ToolkitIsolation[names.Length];
+            for (int i = 0; i < names.Length; ++i)
+            {
+                if (!ToolkitIsolationFormatter.TryParse(names[i], out levels[i]))
+                {
+                    throw new DiagnosticException(
+                        DiagnosticMessages.InvalidEnvironmentVariableValue(
+                            variable, names[i], Enum.GetValues<ToolkitIsolation>().Select(ToolkitIsolationFormatter.GetString)),
+                        DiagnosticCode.InvalidEnvironmentVariableValue);
+                }
             }
+            return levels;
         }
     }
 }

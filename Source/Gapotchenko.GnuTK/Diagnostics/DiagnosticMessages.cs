@@ -35,6 +35,13 @@ static class DiagnosticMessages
 
     public static string PathTranslationError(string path) => string.Format(DiagnosticResources.CannotTranslatePathX, path);
 
+    public static string InvalidEnvironmentVariableValue(string name, string value, IEnumerable<string> expected) =>
+        string.Format(
+            DiagnosticResources.InvalidValueXInYEnvironmentVariableExpectedZ,
+            value,
+            name,
+            LinguisticHelper.CombineWithOr(expected.Select(LinguisticHelper.SingleQuote)));
+
     public static string InvalidProgramArguments => DiagnosticResources.InvalidProgramArguments;
 
     public static string MissingProgramArguments => DiagnosticResources.MissingProgramArguments;

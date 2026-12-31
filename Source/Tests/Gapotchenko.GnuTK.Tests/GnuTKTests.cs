@@ -222,6 +222,53 @@ public class GnuTKTests
     }
 
     [TestMethod]
+    [DataRow(" NoNe, VM ; Container ", "none,vm,container")]
+    [DataRow(" , ; ", null)]
+    public void GnuTK_ToolkitIsolation(string isolation, string? expected)
+    {
+        var environment = new Dictionary<string, string?> { ["GNU_TK_ISOLATION"] = isolation };
+        using var output = new StringWriter();
+        int exitCode = ShellServices.ExecuteProcess(
+            TestServices.ToolPath,
+            expected == null ? ["check", "-q"] : ["-c", """printf '%s' "$GNU_TK_ISOLATION" """],
+            environment: environment,
+            output: output);
+
+        Assert.AreEqual(0, exitCode);
+        if (expected != null)
+            Assert.AreEqual(expected, output.ToString().TrimEnd());
+    }
+
+    [TestMethod]
+    public void GnuTK_InvalidToolkitIsolation()
+    {
+        var environment = new Dictionary<string, string?> { ["GNU_TK_ISOLATION"] = "none,foo,vm" };
+        using var error = new StringWriter();
+        int exitCode = ShellServices.ExecuteProcess(
+            TestServices.ToolPath,
+            ["check", "-q"],
+            environment: environment,
+            error: error);
+
+        Assert.AreEqual(1, exitCode);
+        string message = error.ToString();
+        Assert.Contains("GNUTK0009", message);
+        Assert.Contains("GNU_TK_ISOLATION", message);
+        Assert.Contains("'foo'", message);
+        Assert.Contains("'none'", message);
+        Assert.Contains("'vm'", message);
+        Assert.Contains("'container'", message);
+
+        // An explicit integration request takes precedence over the environment.
+        Assert.AreEqual(
+            0,
+            ShellServices.ExecuteProcess(
+                TestServices.ToolPath,
+                ["-i", "-c", """test "$GNU_TK_ISOLATION" = none"""],
+                environment: environment));
+    }
+
+    [TestMethod]
     public void GnuTK_AutoToolkitOverride()
     {
         var environment = new Dictionary<string, string?>

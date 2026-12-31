@@ -8,3 +8,4 @@ GNUTK0005     Configuration file load error.
 GNUTK0006     Directory '{0}' of built-in toolkit '{1}' is not foumd.
 GNUTK0007     Cannot translate path '{0}'.
 GNUTK0008     '{0}' process cannot be started.
+GNUTK0009     Invalid value '{0}' in {1} environment variable. Expected {2}.

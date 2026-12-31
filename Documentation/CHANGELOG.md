@@ -6,6 +6,10 @@
 
 Release date: not released yet
 
+- Fixed an issue where invalid values in `GNU_TK_ISOLATION` environment variable
+  caused an internal error. GNU-TK now reports `GNUTK0009` with the invalid
+  entry and accepted values. It accepts mixed-case names and treats lists
+  containing only whitespace and separators as unset
 - Fixed an issue where `gnu-tk -t auto` could still use the toolkit specified by
   `GNU_TK_TOOLKIT` environment variable. It now selects a toolkit automatically
   and passes `auto` to nested GNU-TK invocations

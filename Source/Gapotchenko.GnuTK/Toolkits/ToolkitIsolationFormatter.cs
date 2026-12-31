@@ -19,14 +19,18 @@ static class ToolkitIsolationFormatter
         };
     }
 
-    public static ToolkitIsolation Parse(ReadOnlySpan<char> s)
+    public static bool TryParse(ReadOnlySpan<char> s, out ToolkitIsolation value)
     {
-        return s switch
+        foreach (var level in Enum.GetValues<ToolkitIsolation>())
         {
-            "none" => ToolkitIsolation.None,
-            "vm" => ToolkitIsolation.VirtualMachine,
-            "container" => ToolkitIsolation.Container,
-            _ => throw new FormatException("Invalid toolkit isolation value.")
-        };
+            if (s.Equals(GetString(level), StringComparison.OrdinalIgnoreCase))
+            {
+                value = level;
+                return true;
+            }
+        }
+
+        value = default;
+        return false;
     }
 }
