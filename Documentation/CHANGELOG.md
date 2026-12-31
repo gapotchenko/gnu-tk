@@ -6,6 +6,8 @@
 
 Release date: not released yet
 
+- Fixed an issue where Git, Cygwin, and MSYS2 on Windows could expand wildcards
+  such as `*` and `?` during path translation in `gnu-tk path` and `gnu-tk -l`
 - Fixed an issue where `gnu-tk -x` on Unix could report an internal error when
   an executable was missing or could not be started. GNU-TK now reports
   `GNUTK0008` with the operating system's error message

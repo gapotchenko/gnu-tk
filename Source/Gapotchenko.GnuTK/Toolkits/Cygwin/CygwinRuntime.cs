@@ -146,6 +146,11 @@ class CygwinRuntime(Func<string, string> getToolPath) :
             FileName = toolPath
         };
 
+        // cygpath must translate a single literal path even when a pattern matches files.
+        string optionsVariableName = RuntimeOptionsVariable;
+        psi.Environment.TryGetValue(optionsVariableName, out string? options);
+        psi.Environment[optionsVariableName] = string.IsNullOrEmpty(options) ? "noglob" : options + " noglob";
+
         var toolArgs = psi.ArgumentList;
         toolArgs.AddRange(args);
         toolArgs.Add("--");

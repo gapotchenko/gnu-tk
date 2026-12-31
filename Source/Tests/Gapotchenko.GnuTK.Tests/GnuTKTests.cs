@@ -101,6 +101,38 @@ public class GnuTKTests
     }
 
     [TestMethod]
+    [OSCondition(OperatingSystems.Windows)]
+    [DynamicData(nameof(GnuTK_TestData_Toolkits))]
+    public void GnuTK_LiteralPathPatterns(string toolkit)
+    {
+        // Both run-tests.bat and run-tests.sh match the first pattern.
+        string directory = Path.Combine(TestServices.BasePath, "Tests", "Shell");
+
+        var environment = new Dictionary<string, string?>
+        {
+            // Enforce glob expansion to ensure it's inhibited in path translation.
+            ["CYGWIN"] = "glob",
+            ["MSYS"] = "glob"
+        };
+
+        foreach (string pattern in new[] { "run-tests.*", "run-tests.s?" })
+        {
+            using var output = new StringWriter();
+            int exitCode = ShellServices.ExecuteProcess(
+                TestServices.ToolPath,
+                ["-t", toolkit, "path", "-g", "-a", pattern],
+                workingDirectory: directory,
+                environment: environment,
+                output: output);
+
+            Assert.AreEqual(0, exitCode);
+            string path = output.ToString().TrimEnd();
+            Assert.EndsWith("/" + pattern, path);
+            Assert.DoesNotContain("\n", path);
+        }
+    }
+
+    [TestMethod]
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_ShellExitCode(string toolkit)
     {
