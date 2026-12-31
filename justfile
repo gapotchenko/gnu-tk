@@ -56,7 +56,7 @@ format:
     echo 'Formatting **/*.sh...'
     fd -e sh -x shfmt -l -w
     echo 'Formatting **/justfile...'
-    fd --glob justfile -x just --unstable --fmt --justfile
+    fd --glob justfile -x just --fmt --justfile
     echo 'Formatting miscellaneous files...'
     # Visual Studio shenanigans: https://developercommunity.visualstudio.com/t/Spelling-Exclusions-dont-work-after-res/10825755
     (cd Source/Mastering/Editor; cat Exclusion.dic | sed 's/\xFF\xFE//g' | iconv -f UTF-16LE -t UTF-8 | tr '[:upper:]' '[:lower:]' | sort -u | iconv -f UTF-8 -t UTF-16LE | sed '1s/^/\xFF\xFE/' | sponge Exclusion.dic)
