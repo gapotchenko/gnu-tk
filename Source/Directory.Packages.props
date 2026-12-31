@@ -24,5 +24,6 @@
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.303" />
     <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
     <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
+    <PackageVersion Include="WixToolset.UI.wixext" Version="6.0.2" />
   </ItemGroup>
 </Project>
