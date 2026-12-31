@@ -39,10 +39,15 @@ public class GnuTKTests
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_LiteralArguments(string toolkit)
     {
-        string[] values = [@"a\b", @"a\b c", @"a\\b", @"a\\b c", @"end\", @"end \", "a\\\"b", "a'b", ""];
+        string[] values =
+        [
+            @"a\b", @"a\b c", @"a\\b", @"a\\b c", @"end\", @"end \", "a\\\"b", "a'b", "",
+            "run-tests.*", "run-tests.s?"
+        ];
         var psi = new ProcessStartInfo
         {
             FileName = TestServices.ToolPath,
+            WorkingDirectory = Path.Combine(TestServices.BasePath, "Tests", "Shell"),
             ArgumentList = { "-t", toolkit, "-l", "printf", "<%s>" },
             CreateNoWindow = true,
             RedirectStandardOutput = true

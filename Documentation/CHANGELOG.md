@@ -6,6 +6,8 @@
 
 Release date: not released yet
 
+- Fixed an issue where BusyBox on Windows could expand literal wildcards such as
+  `*` and `?` in command-line arguments before the shell received them
 - Fixed an issue where a failing logout script in Cygwin or MSYS2 could cause
   GNU-TK to return `1` regardless of the command's explicit exit code
 - Fixed an issue where `gnu-tk -x` and `gnu-tk -f` could resolve file names in

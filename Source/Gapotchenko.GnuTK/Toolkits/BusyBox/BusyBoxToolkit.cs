@@ -74,6 +74,12 @@ sealed class BusyBoxToolkit(
 
         ToolkitEnvironment.CombineWith(psi.Environment, environment);
 
+        // Let the shell expand wildcards in shell code.
+        // BusyBox for Windows would otherwise expand them in literal arguments
+        // before the shell sees them.
+        if (OperatingSystem.IsWindows())
+            psi.Environment["BB_GLOBBING"] = "0";
+
         var busyboxArguments = psi.ArgumentList;
         busyboxArguments.Add(applet);
         busyboxArguments.AddRange(arguments);
