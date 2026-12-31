@@ -10,7 +10,6 @@ set dotenv-load
 set windows-shell := ["powershell", "-c"]
 
 # Dogfood ourselves
-
 set script-interpreter := ["just", "gnu-tk", "-i", "-l", "/bin/sh", "-eu"]
 
 # -----------------------------------------------------------------------------
