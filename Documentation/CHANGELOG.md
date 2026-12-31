@@ -36,6 +36,8 @@ Release date: March 2, 2026
 - Built-in BusyBox for Windows upgraded to
   `v1.38.0-FRP-5857-g3681e397f (2025-10-10)`
 
+## 2025
+
 ### GNU-TK 2025.9
 
 Release date: September 29, 2025
