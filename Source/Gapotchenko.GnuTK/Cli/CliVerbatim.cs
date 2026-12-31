@@ -19,7 +19,8 @@ static class CliVerbatim
         {
             // Environment.CommandLine can be reconstructed from argv by the runtime.
             // Only the native string preserves the shell's original spacing and quoting.
-            string commandLine = Marshal.PtrToStringUni(NativeMethods.GetCommandLine()) ??
+            string commandLine =
+                Marshal.PtrToStringUni(NativeMethods.GetCommandLine()) ??
                 throw new InternalException("Cannot read the Windows command line.");
 
             // The token immediately before the captured arguments is the execution
@@ -41,6 +42,7 @@ static class CliVerbatim
         }
     }
 
+    [SupportedOSPlatform("windows")]
     static class NativeMethods
     {
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
