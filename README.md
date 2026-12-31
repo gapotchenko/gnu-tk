@@ -1,7 +1,7 @@
 # GNU-TK
 
 GNU-TK is a tiny project that provides seamless scriptable access to GNU tools
-on non-Unix operating systems.
+on all mainstream desktop and server operating systems.
 
 ## Overview
 
@@ -256,8 +256,6 @@ the `cp` command is not available on this OS.
 One way to solve that problem is to use `gnu-tk` in place:
 
 ```just
-set windows-shell := ["cmd", "/c"]
-
 run:
     echo Just hello
     gnu-tk -l cp --help
@@ -270,7 +268,8 @@ To simplify things, we can configure `gnu-tk` as the default command shell for
 `justfile`:
 
 ```just
-set windows-shell := ["gnu-tk", "-i", "-c"]
+[windows]
+set shell := ["gnu-tk", "-i", "-c"]
 
 run:
     echo Just hello
@@ -280,13 +279,13 @@ run:
 Now, `just run` command will produce the correct results on all supported
 platforms.
 
-Setting `windows-shell` to `gnu-tk` for an entire `justfile` can sometimes be
+Setting `shell` to `gnu-tk` for an entire `justfile` can sometimes be
 too aggressive. In such cases, a more gradual approach using the `[script]`
 attribute may be preferable
 ([docs](https://just.systems/man/en/script-recipes.html)):
 
 ```just
-set windows-shell := ["cmd", "/c"]
+[windows]
 set script-interpreter := ["gnu-tk", "-i", "-l", "/bin/sh", "-eu"]
 
 [script]
@@ -304,17 +303,29 @@ run:
     print("Hello from Python script")
 ```
 
+#### Cosmopolitan `justfile`
+
+To ensure a `justfile` works the same across all operating systems, you can use the following directives to make it cosmpolitan by default:
+
+```just
+set shell := ["gnu-tk", "-i", "-c"]
+set script-interpreter := ["gnu-tk", "-i", "-l", "/bin/sh", "-eu"]
+```
+
+These settings instruct `just` to run commands through a consistent interpreter environment,
+regardless of the host OS.
+
 ### Docker for Windows
 
 When authoring Windows container Dockerfiles, you may find the syntax of
-PowerShell or cmd.exe restrictive, especially if you are accustomed to POSIX
+PowerShell or `cmd.exe` restrictive, especially if you are accustomed to POSIX
 shell environments.
 
 In such cases, GNU-TK can be installed to provide a POSIX-compatible shell
 inside the container:
 
 ```dockerfile
-# Install GNU-TK (POSIX-compatible toolchain and shell)
+# Install GNU-TK (provides access to GNU shell and toolchain)
 RUN iwr https://download.gapotchenko.com/gnu-tk/latest/gnu-tk-setup-windows-x64.msi -UseBasicParsing -OutFile gnu-tk.msi
 RUN msiexec /i gnu-tk.msi /quiet
 RUN del gnu-tk.msi
@@ -323,8 +334,8 @@ RUN del gnu-tk.msi
 SHELL ["gnu-tk", "-t", "busybox", "--verbatim", "-l"]
 ```
 
-In this configuration, GNU-TK is explicitly instructed to use the **BusyBox**
-toolkit, which is bundled with the GNU-TK Windows distribution. This enables
+In this configuration, GNU-TK is explicitly instructed to use the BusyBox
+toolkit, which is bundled with the GNU-TK Windows distribution itself. This enables
 standard POSIX shell semantics within Windows-based Docker containers while
 preserving file path structure of the host OS.
 
@@ -333,11 +344,37 @@ as directory separators instead of the Windows-native backslashes (`\`).
 
 If you need to translate a file path from one format to another, you can use
 `gnu-tk path` command. In practice, this conversion is rarely necessary when
-using BusyBox toolkit, as most applications accept both path formats. One
+using BusyBox toolkit, as most applications accept both path formats. A
 notable exception is `msiexec` (a Windows component) that requires file path
 arguments to contain backslashes as directory separators. This is where file
-path translation becomes handy (example):
+path translation becomes handy, for example:
 
 ```dockerfile
 RUN msiexec /i "$(gnu-tk path -h "$TEMP/Setup/Package.msi")" /quiet
 ```
+
+### `tio` for Windows
+
+[`tio`](https://github.com/tio/tio) is a command-line terminal for serial ports. It exists primarily in
+Unix world, and is accessible on Windows via MSYS2 toolkit.
+
+Here is a simple way to utilize it on Windows:
+
+1. Install `tio` package:
+   
+   `gnu-tk -t msys2 -l pacman -S tio`
+   
+2. Run `tio` (change serial port parameters with yours):
+
+   `gnu-tk -t msys2 -l tio -b 115200 COM1`
+
+No fuzz with MSYS2 shell shenanigans.
+
+## Conclusion
+
+GNU-TK is not about reinventing existing tools. It is about making them accessible.
+
+The GNU ecosystem offers decades of mature, reliable, and well-designed utilities.
+Rather than recreating their functionality for every OS on Earth, GNU-TK bridges the gap, making these tools readily available from the command line.
+
+The real value of GNU-TK is not measured by the functionality it implements, but by the functionality it unlocks.
