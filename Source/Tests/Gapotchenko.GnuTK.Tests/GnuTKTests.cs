@@ -222,6 +222,41 @@ public class GnuTKTests
     }
 
     [TestMethod]
+    public void GnuTK_AutoToolkitOverride()
+    {
+        var environment = new Dictionary<string, string?>
+        {
+            ["GNU_TK_TOOLKIT"] = "missing-toolkit",
+            ["GNU_TK"] = TestServices.ToolPath
+        };
+
+        using var error = new StringWriter();
+        Assert.AreEqual(
+            1,
+            ShellServices.ExecuteProcess(
+                TestServices.ToolPath,
+                ["check", "-q"],
+                environment: environment,
+                error: error));
+        Assert.Contains("GNUTK0004", error.ToString());
+
+        Assert.AreEqual(
+            0,
+            ShellServices.ExecuteProcess(
+                TestServices.ToolPath,
+                ["-t", "auto", "check", "-q"],
+                environment: environment));
+
+        // Nested invocations should inherit the explicit selection.
+        Assert.AreEqual(
+            0,
+            ShellServices.ExecuteProcess(
+                TestServices.ToolPath,
+                ["-t", "auto", "-c", """test "$GNU_TK_TOOLKIT" = auto && exec "$GNU_TK" check -q"""],
+                environment: environment));
+    }
+
+    [TestMethod]
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_Toolkit_Availability(string toolkit)
     {

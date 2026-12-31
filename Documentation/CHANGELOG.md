@@ -6,6 +6,9 @@
 
 Release date: not released yet
 
+- Fixed an issue where `gnu-tk -t auto` could still use the toolkit specified by
+  `GNU_TK_TOOLKIT` environment variable. It now selects a toolkit automatically
+  and passes `auto` to nested GNU-TK invocations
 - Fixed an issue where automatic path translation for WSL could consume piped
   input before the command started or print spurious `wslpath` errors for
   arguments such as `a:b`

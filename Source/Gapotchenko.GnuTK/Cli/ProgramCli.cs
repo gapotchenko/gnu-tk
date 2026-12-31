@@ -19,8 +19,7 @@ sealed class ProgramCli
     readonly Option<string> m_Toolkit = new("--toolkit", "-t")
     {
         Description = "Use the specified GNU toolkit.",
-        HelpName = "name",
-        DefaultValueFactory = _ => "auto"
+        HelpName = "name"
     };
 
     readonly Option<bool> m_Strict = Flag("--strict", "Use a toolkit with strict GNU semantics.", "-s");
@@ -246,26 +245,15 @@ sealed class ProgramCli
 
         static IReadOnlyList<string>? GetToolkitNames(string? names)
         {
-            return
-                (TryParseNames(names) ??
-                TryParseNames(Environment.GetEnvironmentVariable("GNU_TK_TOOLKIT")))
-                ?.Distinct(StringComparer.OrdinalIgnoreCase)
-                ?.ToArray();
+            // Keep an explicit "auto" so it overrides the inherited selection
+            // both here and in nested GNU-TK invocations.
+            names ??= Environment.GetEnvironmentVariable("GNU_TK_TOOLKIT");
+            if (string.IsNullOrEmpty(names))
+                return null;
 
-            static IReadOnlyList<string>? TryParseNames(string? names)
-            {
-                if (string.IsNullOrEmpty(names) ||
-                    names.Equals("auto", StringComparison.OrdinalIgnoreCase))
-                {
-                    return null;
-                }
-                else
-                {
-                    return names.Split(
-                        [',', ';'],
-                        StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-                }
-            }
+            return [.. names
+                .Split([',', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Distinct(StringComparer.OrdinalIgnoreCase)];
         }
 
         static IReadOnlyList<string> GetToolkitPaths() =>
