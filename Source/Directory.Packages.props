@@ -3,7 +3,6 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="docopt.net" Version="0.8.1" />
     <PackageVersion Include="Gapotchenko.FX" Version="2026.9.16" />
     <PackageVersion Include="Gapotchenko.FX.AppModel.Information" Version="2026.9.16" />
     <PackageVersion Include="Gapotchenko.FX.Collections" Version="2026.9.16" />
@@ -24,6 +23,7 @@
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.303" />
     <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
     <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.1" />
     <PackageVersion Include="WixToolset.UI.wixext" Version="6.0.2" />
   </ItemGroup>
 </Project>

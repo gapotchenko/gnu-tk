@@ -11,6 +11,31 @@ namespace Gapotchenko.GnuTK.Tests;
 public class GnuTKTests
 {
     [TestMethod]
+    [OSCondition(OperatingSystems.Windows)]
+    [DataRow("--verbatim -l", "<two   words><double   quoted><><--help>")]
+    [DataRow("--verbatim --command-line --", "<two   words><double   quoted><><--help>")]
+    [DataRow("-l", "<'two><words'><double   quoted><><--help>")]
+    public void GnuTK_WindowsCommandLine(string options, string expected)
+    {
+        // Arguments supplies the original text to CreateProcess. ArgumentList
+        // would quote each token before GNU-TK receives the command line.
+        var psi = new ProcessStartInfo
+        {
+            FileName = TestServices.ToolPath,
+            Arguments = $"""-t "busybox" {options} printf "<%s>" 'two   words' "double   quoted" "" --help""",
+            CreateNoWindow = true,
+            RedirectStandardOutput = true
+        };
+
+        using var process = Process.Start(psi) ?? throw new InvalidOperationException("Cannot start GNU-TK.");
+        string actual = process.StandardOutput.ReadToEnd();
+        process.WaitForExit();
+
+        Assert.AreEqual(0, process.ExitCode);
+        Assert.AreEqual(expected, actual);
+    }
+
+    [TestMethod]
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_Toolkit_Availability(string toolkit)
     {
