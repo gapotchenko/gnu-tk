@@ -6,6 +6,7 @@
 // Year of introduction: 2026
 
 using Gapotchenko.FX.IO;
+using Gapotchenko.GnuTK.Diagnostics;
 using Gapotchenko.GnuTK.Helpers;
 
 namespace Gapotchenko.GnuTK.Toolkits.Wsl;
@@ -24,6 +25,13 @@ sealed class WslToolkitRuntime(Func<string>? getWslPath = null) : ToolkitRuntime
         // Windows path rooted on the current drive, or strip a leading "./".
         if (!OperatingSystem.IsWindows() && !IsDrivePath(path) && !path.Contains('\\'))
             return NativeToolkitRuntime.Instance.ConvertPathToGuestFormat(path, options);
+
+        // Only Windows knows the current directory of a drive-relative path such as C:file.
+        if (OperatingSystem.IsWindows() && options.HasFlag(ToolkitPathConversionOptions.Absolute) &&
+            IsDrivePath(path) && !Path.IsPathFullyQualified(path))
+        {
+            path = Path.GetFullPath(path);
+        }
 
         return ConvertPathToGuestFormatCore(path, options);
     }
@@ -92,7 +100,12 @@ sealed class WslToolkitRuntime(Func<string>? getWslPath = null) : ToolkitRuntime
 
         int exitCode = ProcessHelper.ExecuteApplet(psi, output);
         if (exitCode != 0)
-            return path;
+        {
+            if (options.HasFlag(ToolkitPathConversionOptions.BestEffort))
+                return path;
+
+            throw new DiagnosticException(DiagnosticMessages.PathTranslationError(path), DiagnosticCode.PathTranslationError);
+        }
 
         return output.ToString();
     }

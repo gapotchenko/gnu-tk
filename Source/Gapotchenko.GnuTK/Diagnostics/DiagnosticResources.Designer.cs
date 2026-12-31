@@ -63,9 +63,9 @@ namespace Gapotchenko.GnuTK.Diagnostics {
         /// <summary>
         ///   Looks up a localized string similar to Directory &apos;{1}&apos; specified for built-in GNU toolkit &apos;{0}&apos; is not found..
         /// </summary>
-        internal static string BuiltinToolkitXDirectoryYNotFound {
+        internal static string BuiltInToolkitXDirectoryYNotFound {
             get {
-                return ResourceManager.GetString("BuiltinToolkitXDirectoryYNotFound", resourceCulture);
+                return ResourceManager.GetString("BuiltInToolkitXDirectoryYNotFound", resourceCulture);
             }
         }
         
@@ -75,6 +75,15 @@ namespace Gapotchenko.GnuTK.Diagnostics {
         internal static string CannotStartProcessX {
             get {
                 return ResourceManager.GetString("CannotStartProcessX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot translate path &apos;{0}&apos;..
+        /// </summary>
+        internal static string CannotTranslatePathX {
+            get {
+                return ResourceManager.GetString("CannotTranslatePathX", resourceCulture);
             }
         }
         

@@ -154,8 +154,8 @@ static class ToolkitServices
         if (!Directory.Exists(path))
         {
             throw new DiagnosticException(
-                DiagnosticMessages.BuiltinToolkitDirectoryNotFound(name, originalPath),
-                DiagnosticCode.BuiltinToolkitDirectoryNotFound);
+                DiagnosticMessages.BuiltInToolkitDirectoryNotFound(name, originalPath),
+                DiagnosticCode.BuiltInToolkitDirectoryNotFound);
         }
 
         string ridPath = Path.Combine(path, RuntimeInformation.RuntimeIdentifier);

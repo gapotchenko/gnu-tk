@@ -6,3 +6,4 @@ GNUTK0003     Program arguments '{0}' and '{1}' cannot be specified simultaneous
 GNUTK0004     No suitable GNU toolkit is found.
 GNUTK0005     Configuration file load error.
 GNUTK0006     Directory '{0}' of built-in toolkit '{1}' is not foumd.
+GNUTK0007     Cannot translate path '{0}'.

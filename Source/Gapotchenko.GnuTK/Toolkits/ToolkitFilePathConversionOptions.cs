@@ -21,5 +21,10 @@ enum ToolkitPathConversionOptions
     /// <summary>
     /// Produce absolute path.
     /// </summary>
-    Absolute = 1 << 0
+    Absolute = 1 << 0,
+
+    /// <summary>
+    /// Keep the original argument if the path converter rejects it.
+    /// </summary>
+    BestEffort = 1 << 1
 }

@@ -152,9 +152,14 @@ sealed class Engine
     static IReadOnlyList<string> PrepareCommandArguments(IScriptableToolkit toolkit, IReadOnlyList<string> arguments)
     {
         if (toolkit.Family.Traits.HasFlag(ToolkitFamilyTraits.PathConversion))
-            return [.. arguments.Select(argument => ConvertPathToGuestFormat(toolkit, argument, ToolkitPathConversionOptions.None, false))];
+        {
+            // A drive-like prefix can also occur in ordinary command arguments.
+            return [.. arguments.Select(argument => ConvertPathToGuestFormat(toolkit, argument, ToolkitPathConversionOptions.BestEffort, false))];
+        }
         else
+        {
             return arguments;
+        }
     }
 
     IScriptableToolkit GetToolkit()

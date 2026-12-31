@@ -6,6 +6,10 @@
 
 Release date: not released yet
 
+- Fixed an issue where `gnu-tk path` could report success and print the original
+  path when WSL path translation failed. It now reports `GNUTK0007` and exits
+  with code `1`. On Windows, `gnu-tk path -g -a` now resolves drive-relative
+  paths such as `C:README.md` before translating them
 - Fixed an issue where BusyBox on Windows could expand literal wildcards such as
   `*` and `?` in command-line arguments before the shell received them
 - Fixed an issue where a failing logout script in Cygwin or MSYS2 could cause

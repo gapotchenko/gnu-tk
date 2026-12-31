@@ -20,5 +20,6 @@ enum DiagnosticCode
     ConflictingProgramArguments = 3,
     SuitableToolkitNotFound = 4,
     ConfigurationFileLoadError = 5,
-    BuiltinToolkitDirectoryNotFound = 6
+    BuiltInToolkitDirectoryNotFound = 6,
+    PathTranslationError = 7
 }

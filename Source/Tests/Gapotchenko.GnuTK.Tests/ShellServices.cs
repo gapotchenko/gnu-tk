@@ -15,7 +15,9 @@ static class ShellServices
         string filePath,
         IEnumerable<string> arguments,
         string? workingDirectory = null,
-        IReadOnlyDictionary<string, string?>? environment = null)
+        IReadOnlyDictionary<string, string?>? environment = null,
+        TextWriter? output = null,
+        TextWriter? error = null)
     {
         var psi = new ProcessStartInfo
         {
@@ -41,8 +43,8 @@ static class ShellServices
             Process.Start(psi) ??
             throw new InvalidOperationException(string.Format("Cannot start process '{0}'.", psi.FileName));
 
-        process.OutputDataReceived += (sender, e) => Process_DataReceived(Console.Out, e);
-        process.ErrorDataReceived += (sender, e) => Process_DataReceived(Console.Error, e);
+        process.OutputDataReceived += (sender, e) => Process_DataReceived(output ?? Console.Out, e);
+        process.ErrorDataReceived += (sender, e) => Process_DataReceived(error ?? Console.Error, e);
 
         process.BeginOutputReadLine();
         process.BeginErrorReadLine();

@@ -138,8 +138,11 @@
   <data name="ConflictingProgramArgumentsXY" xml:space="preserve">
     <value>Program arguments '{0}' and '{1}' cannot be specified simultaneously.</value>
   </data>
-  <data name="BuiltinToolkitXDirectoryYNotFound" xml:space="preserve">
+  <data name="BuiltInToolkitXDirectoryYNotFound" xml:space="preserve">
     <value>Directory '{1}' specified for built-in GNU toolkit '{0}' is not found.</value>
+  </data>
+  <data name="CannotTranslatePathX" xml:space="preserve">
+    <value>Cannot translate path '{0}'.</value>
   </data>
   <data name="InvalidProgramArguments" xml:space="preserve">
     <value>Invalid program arguments.</value>

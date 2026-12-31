@@ -116,6 +116,53 @@ public class GnuTKTests
     }
 
     [TestMethod]
+    [OSCondition(OperatingSystems.Windows)]
+    public void GnuTK_WslPathTranslation()
+    {
+        if (!TestServices.EnumerateToolkits().Contains("wsl"))
+            Assert.Inconclusive("WSL is unavailable.");
+
+        string directory = TestServices.BasePath;
+        if (Path.GetPathRoot(directory) is not [_, ':', '\\'])
+            Assert.Inconclusive("A working directory on a Windows drive is required.");
+
+        // Resolve drive-relative paths against the host working directory.
+        var expected = Translate(Path.Combine(directory, "Tests"));
+        Assert.AreEqual(0, expected.ExitCode, expected.Error);
+        var actual = Translate($"{directory[0]}:Tests");
+        Assert.AreEqual(0, actual.ExitCode, actual.Error);
+        Assert.AreEqual(expected.Output, actual.Output);
+
+        // An unmapped drive cannot be translated by wslpath.
+        string? unusedDrive = "ZYXWVUTSRQPONMLKJIHGFEDCBA"
+            .Select(c => $@"{c}:\")
+            .Except(DriveInfo.GetDrives().Select(d => d.Name), StringComparer.OrdinalIgnoreCase)
+            .FirstOrDefault();
+        if (unusedDrive == null)
+            Assert.Inconclusive("An unused drive letter is required.");
+
+        string path = Path.Combine(unusedDrive, "test.txt");
+        var failure = Translate(path);
+        Assert.AreNotEqual(0, failure.ExitCode);
+        Assert.AreEqual(string.Empty, failure.Output);
+        Assert.Contains("GNUTK0007", failure.Error);
+        Assert.Contains(path, failure.Error);
+
+        (int ExitCode, string Output, string Error) Translate(string path)
+        {
+            using var output = new StringWriter();
+            using var error = new StringWriter();
+            int exitCode = ShellServices.ExecuteProcess(
+                TestServices.ToolPath,
+                ["-t", "wsl", "path", "-g", "-a", path],
+                workingDirectory: directory,
+                output: output,
+                error: error);
+            return (exitCode, output.ToString(), error.ToString());
+        }
+    }
+
+    [TestMethod]
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_Toolkit_Availability(string toolkit)
     {
