@@ -279,8 +279,8 @@ run:
 Now, `just run` command will produce the correct results on all supported
 platforms.
 
-Setting `shell` to `gnu-tk` for an entire `justfile` can sometimes be
-too aggressive. In such cases, a more gradual approach using the `[script]`
+Setting `shell` to `gnu-tk` for an entire `justfile` can sometimes be too
+aggressive. In such cases, a more gradual approach using the `[script]`
 attribute may be preferable
 ([docs](https://just.systems/man/en/script-recipes.html)):
 
@@ -305,15 +305,16 @@ run:
 
 #### Cosmopolitan `justfile`
 
-To ensure a `justfile` works the same across all operating systems, you can use the following directives to make it cosmpolitan by default:
+To ensure a `justfile` works the same across all operating systems, you can use
+the following directives to make it cosmpolitan by default:
 
 ```just
 set shell := ["gnu-tk", "-i", "-c"]
 set script-interpreter := ["gnu-tk", "-i", "-l", "/bin/sh", "-eu"]
 ```
 
-These settings instruct `just` to run commands through a consistent interpreter environment,
-regardless of the host OS.
+These settings instruct `just` to run commands through a consistent interpreter
+environment, regardless of the host OS.
 
 ### Docker for Windows
 
@@ -335,19 +336,19 @@ SHELL ["gnu-tk", "-t", "busybox", "--verbatim", "-l"]
 ```
 
 In this configuration, GNU-TK is explicitly instructed to use the BusyBox
-toolkit, which is bundled with the GNU-TK Windows distribution itself. This enables
-standard POSIX shell semantics within Windows-based Docker containers while
-preserving file path structure of the host OS.
+toolkit, which is bundled with the GNU-TK Windows distribution itself. This
+enables standard POSIX shell semantics within Windows-based Docker containers
+while preserving file path structure of the host OS.
 
 When working in a POSIX shell environment, remember to use forward slashes (`/`)
 as directory separators instead of the Windows-native backslashes (`\`).
 
 If you need to translate a file path from one format to another, you can use
 `gnu-tk path` command. In practice, this conversion is rarely necessary when
-using BusyBox toolkit, as most applications accept both path formats. A
-notable exception is `msiexec` (a Windows component) that requires file path
-arguments to contain backslashes as directory separators. This is where file
-path translation becomes handy, for example:
+using BusyBox toolkit, as most applications accept both path formats. A notable
+exception is `msiexec` (a Windows component) that requires file path arguments
+to contain backslashes as directory separators. This is where file path
+translation becomes handy, for example:
 
 ```dockerfile
 RUN msiexec /i "$(gnu-tk path -h "$TEMP/Setup/Package.msi")" /quiet
@@ -355,15 +356,16 @@ RUN msiexec /i "$(gnu-tk path -h "$TEMP/Setup/Package.msi")" /quiet
 
 ### `tio` for Windows
 
-[`tio`](https://github.com/tio/tio) is a command-line terminal for serial ports. It exists primarily in
-Unix world, and is accessible on Windows via MSYS2 toolkit.
+[`tio`](https://github.com/tio/tio) is a command-line terminal for serial ports.
+It exists primarily in Unix world, and is accessible on Windows via MSYS2
+toolkit.
 
 Here is a simple way to utilize it on Windows:
 
 1. Install `tio` package:
-   
+
    `gnu-tk -t msys2 -l pacman -S tio`
-   
+
 2. Run `tio` (change serial port parameters with yours):
 
    `gnu-tk -t msys2 -l tio -b 115200 COM1`
@@ -372,9 +374,13 @@ No fuzz with MSYS2 shell shenanigans.
 
 ## Conclusion
 
-GNU-TK is not about reinventing existing tools. It is about making them accessible.
+GNU-TK is not about reinventing existing tools. It is about making them
+accessible.
 
-The GNU ecosystem offers decades of mature, reliable, and well-designed utilities.
-Rather than recreating their functionality for every OS on Earth, GNU-TK bridges the gap, making these tools readily available from the command line.
+The GNU ecosystem offers decades of mature, reliable, and well-designed
+utilities. Rather than recreating their functionality for every OS on Earth,
+GNU-TK bridges the gap, making these tools readily available from the command
+line.
 
-The real value of GNU-TK is not measured by the functionality it implements, but by the functionality it unlocks.
+The real value of GNU-TK is not measured by the functionality it implements, but
+by the functionality it unlocks.
