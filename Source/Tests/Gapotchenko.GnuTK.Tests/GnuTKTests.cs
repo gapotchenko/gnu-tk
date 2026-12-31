@@ -94,6 +94,23 @@ public class GnuTKTests
         TestServices.EnumerateToolkits().Where(toolkit => toolkit is "cygwin" or "msys2" or "git");
 
     [TestMethod]
+    [DynamicData(nameof(GnuTK_TestData_CygwinToolkits))]
+    public void GnuTK_ShellExitCode(string toolkit)
+    {
+        // A login shell's logout script can fail when clearing a redirected terminal.
+        var environment = new Dictionary<string, string?> { ["TERM"] = "dumb" };
+        foreach (int code in new[] { 0, 42 })
+        {
+            Assert.AreEqual(
+                code,
+                ShellServices.ExecuteProcess(
+                    TestServices.ToolPath,
+                    ["-t", toolkit, "-c", $"exit {code}"],
+                    environment: environment));
+        }
+    }
+
+    [TestMethod]
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_Toolkit_Availability(string toolkit)
     {

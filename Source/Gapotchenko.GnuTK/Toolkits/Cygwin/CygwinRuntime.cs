@@ -32,16 +32,17 @@ class CygwinRuntime(Func<string, string> getToolPath) :
         bool posixifyShell,
         bool posixlyCorrect)
     {
+        // Use a non-login shell. With 'set -e', a failed logout command (e.g. clear
+        // on a redirected terminal) can override the command's explicit exit status.
         var builder = new StringBuilder();
         if (posixifyShell && !posixlyCorrect)
-            builder.Append("-posix ");
-        builder.Append("-l");
+            builder.Append("-posix");
         if (extraShellArguments != null)
         {
             foreach (string argument in extraShellArguments)
                 AppendArgument(argument);
         }
-        builder.Append(" -c");
+        AppendArgument("-c");
 
         // sh.exe sets POSIXLY_CORRECT in POSIX mode. Restore the caller's choice.
         if (!posixlyCorrect)
