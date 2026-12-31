@@ -9,6 +9,7 @@
 
 import platform from "./platform.js";
 import { getMetaDirName } from "./polyfills.js";
+import os from "node:os";
 import path from "node:path";
 import fs from "node:fs";
 import { spawn } from "node:child_process";
@@ -33,7 +34,7 @@ function run(args) {
   });
 
   process.on("SIGINT", () => {}); // let the launched process handle it
-  processHandle.on("exit", (code, signal) => exit(rid, code));
+  processHandle.on("exit", (code, signal) => exit(rid, code, signal));
 }
 
 function getProcessPath(rid) {
@@ -44,10 +45,16 @@ function getProcessPath(rid) {
   return processPath;
 }
 
-function exit(rid, code) {
+function exit(rid, code, signal) {
   if (!rid.startsWith("win-") && process.stdout.isTTY) {
     // Reset terminal cursor key and keypad modes.
     process.stdout.write("\x1b[?1l\x1b>");
+  }
+
+  // Node reports a null exit code when a signal terminates the child.
+  if (code === null) {
+    const signalNumber = os.constants.signals[signal];
+    code = signalNumber ? 128 + signalNumber : 1;
   }
 
   process.exit(code);
