@@ -131,6 +131,55 @@ public class GnuTKTests
     }
 
     [TestMethod]
+    [OSCondition(OperatingSystems.Windows)]
+    [DynamicData(nameof(GnuTK_TestData_Toolkits))]
+    public void GnuTK_HostFilePaths(string toolkit)
+    {
+        var directory = Directory.CreateTempSubdirectory("gnu-tk ");
+        try
+        {
+            // Distinguish the local script from the guest's echo and shell options.
+            string script = Path.Combine(directory.FullName, "echo");
+            File.WriteAllText(script, "#!/bin/sh\nexit 37\n");
+            File.Copy(script, Path.Combine(directory.FullName, "--help"));
+
+            Check("-x", "echo");
+            Check("-x", "./echo");
+            Check("-f", "--help");
+
+            // A leading slash selects the root of the current Windows drive.
+            string rootedPath = "/" + Path.GetRelativePath(Path.GetPathRoot(script)!, script).Replace('\\', '/');
+            Check("-x", rootedPath);
+            Check("-f", rootedPath);
+
+            void Check(string mode, string path) =>
+                Assert.AreEqual(
+                    37,
+                    ShellServices.ExecuteProcess(
+                        TestServices.ToolPath,
+                        ["-t", toolkit, mode, "--", path],
+                        workingDirectory: directory.FullName),
+                    $"{mode} {path}");
+        }
+        finally
+        {
+            // WSL can briefly retain the working directory after wsl.exe exits.
+            for (int attempt = 0; ; ++attempt)
+            {
+                try
+                {
+                    directory.Delete(true);
+                    break;
+                }
+                catch (IOException e) when (e.HResult == unchecked((int)0x80070020) && attempt < 10)
+                {
+                    Thread.Sleep(50);
+                }
+            }
+        }
+    }
+
+    [TestMethod]
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_Toolkit_ShellTests(string toolkit)
     {

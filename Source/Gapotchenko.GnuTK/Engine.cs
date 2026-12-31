@@ -111,7 +111,7 @@ sealed class Engine
         {
             var toolkit = GetToolkit();
             return toolkit.ExecuteShellFile(
-                path,
+                TranslateFilePath(toolkit, path),
                 PrepareCommandArguments(toolkit, arguments),
                 GetToolkitExecutionEnvironment(),
                 GetToolkitExecutionOptions());
@@ -128,18 +128,25 @@ sealed class Engine
     {
         var toolkit = GetToolkit();
 
-        if (path is "-")
-            path = "/dev/stdin";
-        else if (Path.GetDirectoryName(path) is [])
-            path = "./" + path;
-        else
-            path = toolkit.ConvertPathToGuestFormat(path, ToolkitPathConversionOptions.None);
-
         return toolkit.ExecuteFile(
-            path,
+            path is "-" ? "/dev/stdin" : TranslateFilePath(toolkit, path),
             PrepareCommandArguments(toolkit, arguments),
             GetToolkitExecutionEnvironment(),
             GetToolkitExecutionOptions());
+    }
+
+    static string TranslateFilePath(IScriptableToolkit toolkit, string path)
+    {
+        if (path.Length == 0)
+            throw new DiagnosticException(DiagnosticMessages.InvalidProgramArguments, DiagnosticCode.InvalidProgramArguments);
+
+        // Resolve Windows paths on the host before conversion. Otherwise a leading
+        // slash can refer to the guest root, and wslpath can strip a leading "./".
+        if (OperatingSystem.IsWindows())
+            return toolkit.ConvertPathToGuestFormat(Path.GetFullPath(path), ToolkitPathConversionOptions.None);
+
+        // Keep Unix paths intact (including symbolic links) and avoid a PATH search for bare names.
+        return Path.GetDirectoryName(path) is [] ? "./" + path : path;
     }
 
     static IReadOnlyList<string> PrepareCommandArguments(IScriptableToolkit toolkit, IReadOnlyList<string> arguments)

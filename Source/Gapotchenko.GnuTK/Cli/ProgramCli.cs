@@ -128,10 +128,10 @@ sealed class ProgramCli
             (result, args) => CreateEngine(result).ExecuteShellCommand(args[0], args[1..])));
         root.Subcommands.Add(commandLine);
         root.Subcommands.Add(CreateExecutionCommand(
-            "-f", "--file", "file", "Execute a script using a GNU shell.",
+            "-f", "--file", "file", "Run a script from a host path or standard input (-) using a GNU shell.",
             (result, args) => CreateEngine(result).ExecuteShellFile(args[0], args[1..])));
         root.Subcommands.Add(CreateExecutionCommand(
-            "-x", "--execute", "file", "Execute a file in a GNU environment.",
+            "-x", "--execute", "file", "Execute a file specified by its host path in a GNU environment.",
             (result, args) => CreateEngine(result).ExecuteFile(args[0], args[1..])));
 
         var list = new Command("list", "List available GNU toolkits.")

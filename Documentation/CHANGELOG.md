@@ -6,6 +6,8 @@
 
 Release date: not released yet
 
+- Fixed an issue where `gnu-tk -x` and `gnu-tk -f` could resolve file names in
+  the guest environment instead of on the host. Both now use host paths.
 - Fixed an issue where GNU-TK could double backslashes in command-line arguments
   passed to Git, Cygwin, and MSYS2 shells on Windows
 - Fixed an issue where `gnu-tk path` could misinterpret file names starting with
