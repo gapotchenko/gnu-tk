@@ -2,10 +2,12 @@
 
 ## 2026
 
-### GNU-TK 2026.2 (Beta)
+### GNU-TK 2026.2
 
-Release date: not released yet
+Release date: December 31, 2026
 
+- Built-in BusyBox for Windows upgraded to
+  `v1.39.0-FRP-6354-g5f09fb446 (2025-10-27)`
 - Fixed an issue where invalid values in `GNU_TK_ISOLATION` environment variable
   caused an internal error. GNU-TK now reports `GNUTK0009` with the invalid
   entry and accepted values. It accepts mixed-case names and treats lists
@@ -49,8 +51,6 @@ Release date: not released yet
 - Fixed an issue on Windows and Unix where pressing `Ctrl+C` to interrupt a
   command could cause GNU-TK to exit while the interactive shell was still
   running
-- Built-in BusyBox for Windows upgraded to
-  `v1.39.0-FRP-6354-g5f09fb446 (2025-10-27)`
 
 ### GNU-TK 2026.1
 
