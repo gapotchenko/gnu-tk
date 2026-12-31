@@ -65,9 +65,14 @@ public class GnuTKTests
 
     [TestMethod]
     [OSCondition(OperatingSystems.Windows)]
-    [DynamicData(nameof(GnuTK_TestData_CygwinToolkits))]
+    [DataRow("cygwin")]
+    [DataRow("msys2")]
+    [DataRow("git")]
     public void GnuTK_Cygwin_NoGlob(string toolkit)
     {
+        if (!TestServices.EnumerateToolkits().Contains(toolkit))
+            Assert.Inconclusive($"The '{toolkit}' toolkit is unavailable.");
+
         // The nested launcher inherits both runtime options from the first shell.
         const string cygwin = "noglob";
         const string msys = "winsymlinks:native noglob";
@@ -95,11 +100,8 @@ public class GnuTKTests
         Assert.AreEqual($"<a\\b><two words\\><a\"b><><*><{cygwin}><{msys}>", actual);
     }
 
-    static IEnumerable<string> GnuTK_TestData_CygwinToolkits =>
-        TestServices.EnumerateToolkits().Where(toolkit => toolkit is "cygwin" or "msys2" or "git");
-
     [TestMethod]
-    [DynamicData(nameof(GnuTK_TestData_CygwinToolkits))]
+    [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_ShellExitCode(string toolkit)
     {
         // A login shell's logout script can fail when clearing a redirected terminal.
