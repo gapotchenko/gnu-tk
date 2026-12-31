@@ -10,8 +10,6 @@ using Gapotchenko.GnuTK.Diagnostics;
 using Gapotchenko.GnuTK.Helpers;
 using System.Text;
 
-#pragma warning disable CA1822 // Mark members as static
-
 namespace Gapotchenko.GnuTK.Toolkits.Cygwin;
 
 /// <summary>
@@ -24,10 +22,10 @@ class CygwinRuntime(Func<string, string> getToolPath) :
     ToolkitRuntime
 {
     /// <summary>
-    /// Builds the native Windows command line for a Cygwin-based shell.
+    /// Configures the native Windows command line for a Cygwin-based shell.
     /// </summary>
-    public string BuildShellArguments(
-        string shellPath,
+    public void ConfigureShellArguments(
+        ProcessStartInfo psi,
         string command,
         IReadOnlyList<string> commandArguments,
         IEnumerable<string>? extraShellArguments,
@@ -48,19 +46,29 @@ class CygwinRuntime(Func<string, string> getToolPath) :
         // sh.exe sets POSIXLY_CORRECT in POSIX mode. Restore the caller's choice.
         if (!posixlyCorrect)
             command = "unset POSIXLY_CORRECT;" + command;
+
+        // With 'noglob', the runtime strips double quotes without recognizing escaped
+        // quotes. Enable its normal parser just for startup, then restore the original
+        // options from a positional argument so they are never interpreted as shell code.
+        string optionsVariableName = RuntimeOptionsVariable;
+        string? originalOptions = null;
+        if (psi.Environment.TryGetValue(optionsVariableName, out string? options) &&
+            options != null &&
+            IsGlobbingDisabled(options))
+        {
+            originalOptions = options;
+            psi.Environment[optionsVariableName] = options + " glob";
+            command = $"export {optionsVariableName}=\"$1\"; shift; " + command;
+        }
+
         AppendArgument(command);
+        AppendArgument(commandArguments.Count == 0 ? psi.FileName : commandArguments[0]); // $0
+        if (originalOptions != null)
+            AppendArgument(originalOptions);
+        for (int i = 1; i < commandArguments.Count; ++i)
+            AppendArgument(commandArguments[i]);
 
-        if (commandArguments is [])
-        {
-            AppendArgument(shellPath);
-        }
-        else
-        {
-            foreach (string argument in commandArguments)
-                AppendArgument(argument);
-        }
-
-        return builder.ToString();
+        psi.Arguments = builder.ToString();
 
         void AppendArgument(string value)
         {
@@ -81,6 +89,29 @@ class CygwinRuntime(Func<string, string> getToolPath) :
             builder.Append('"');
         }
     }
+
+    static bool IsGlobbingDisabled(string options)
+    {
+        // Runtime options are processed left to right. The last glob setting wins.
+        bool disabled = false;
+        foreach (string option in options.Split([' ', '\t'], StringSplitOptions.RemoveEmptyEntries))
+        {
+            int separator = option.IndexOfAny([':', '=']);
+            string name = separator < 0 ? option : option[..separator];
+            if (name.Equals("noglob", StringComparison.OrdinalIgnoreCase) ||
+                name.Equals("-glob", StringComparison.OrdinalIgnoreCase))
+            {
+                disabled = true;
+            }
+            else if (name.Equals("glob", StringComparison.OrdinalIgnoreCase))
+            {
+                disabled = separator == option.Length - 1;
+            }
+        }
+        return disabled;
+    }
+
+    protected virtual string RuntimeOptionsVariable => "CYGWIN";
 
     public override string ConvertPathToGuestFormat(string path, ToolkitPathConversionOptions options)
     {

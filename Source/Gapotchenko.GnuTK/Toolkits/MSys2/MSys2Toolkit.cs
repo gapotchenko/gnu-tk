@@ -101,8 +101,8 @@ sealed class MSys2Toolkit(
             ToolkitEnvironment.PrependPaths(processEnvironment, paths);
         }
 
-        psi.Arguments = m_Runtime.BuildShellArguments(
-            shellPath,
+        m_Runtime.ConfigureShellArguments(
+            psi,
             command,
             commandArguments,
             extraShellArguments,

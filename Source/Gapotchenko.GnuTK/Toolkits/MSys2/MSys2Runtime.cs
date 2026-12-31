@@ -15,4 +15,5 @@ namespace Gapotchenko.GnuTK.Toolkits.MSys2;
 class MSys2Runtime(Func<string, string> getToolPath) :
     CygwinRuntime(getToolPath)
 {
+    protected override string RuntimeOptionsVariable => "MSYS";
 }

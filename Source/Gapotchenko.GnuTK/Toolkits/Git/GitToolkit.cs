@@ -87,8 +87,8 @@ sealed class GitToolkit(
             ToolkitEnvironment.PrependPaths(processEnvironment, Path.GetDirectoryName(shellPath));
         }
 
-        psi.Arguments = m_Runtime.BuildShellArguments(
-            shellPath,
+        m_Runtime.ConfigureShellArguments(
+            psi,
             command,
             commandArguments,
             extraShellArguments,

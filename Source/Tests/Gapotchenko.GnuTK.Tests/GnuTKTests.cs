@@ -59,6 +59,41 @@ public class GnuTKTests
     }
 
     [TestMethod]
+    [OSCondition(OperatingSystems.Windows)]
+    [DynamicData(nameof(GnuTK_TestData_CygwinToolkits))]
+    public void GnuTK_Cygwin_NoGlob(string toolkit)
+    {
+        // The nested launcher inherits both runtime options from the first shell.
+        const string cygwin = "noglob";
+        const string msys = "winsymlinks:native noglob";
+        var psi = new ProcessStartInfo
+        {
+            FileName = TestServices.ToolPath,
+            ArgumentList =
+            {
+                "-t", toolkit, "-c", """exec "$GNU_TK" -t "$GNU_TK_TOOLKIT" -c "$0" "$@";""",
+                """printf '<%s>' "$0" "$@" "$CYGWIN" "$MSYS";""",
+                @"a\b", @"two words\", "a\"b", "", "*"
+            },
+            CreateNoWindow = true,
+            RedirectStandardOutput = true
+        };
+        psi.Environment["GNU_TK"] = TestServices.ToolPath;
+        psi.Environment["CYGWIN"] = cygwin;
+        psi.Environment["MSYS"] = msys;
+
+        using var process = Process.Start(psi) ?? throw new InvalidOperationException("Cannot start GNU-TK.");
+        string actual = process.StandardOutput.ReadToEnd();
+        process.WaitForExit();
+
+        Assert.AreEqual(0, process.ExitCode);
+        Assert.AreEqual($"<a\\b><two words\\><a\"b><><*><{cygwin}><{msys}>", actual);
+    }
+
+    static IEnumerable<string> GnuTK_TestData_CygwinToolkits =>
+        TestServices.EnumerateToolkits().Where(toolkit => toolkit is "cygwin" or "msys2" or "git");
+
+    [TestMethod]
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_Toolkit_Availability(string toolkit)
     {
