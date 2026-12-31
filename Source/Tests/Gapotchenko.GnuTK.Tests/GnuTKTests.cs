@@ -200,6 +200,32 @@ public class GnuTKTests
     }
 
     [TestMethod]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
+    public void GnuTK_ProcessStartError()
+    {
+        string missingFile = Path.GetRandomFileName();
+        using var error = new StringWriter();
+        int exitCode = ShellServices.ExecuteProcess(
+            TestServices.ToolPath,
+            ["-t", "system", "-x", missingFile],
+            error: error);
+
+        Assert.AreEqual(1, exitCode);
+        Assert.Contains("GNUTK0008", error.ToString());
+        Assert.Contains(missingFile, error.ToString());
+
+        // A program that starts and returns 1 must not produce a launcher diagnostic.
+        error.GetStringBuilder().Clear();
+        exitCode = ShellServices.ExecuteProcess(
+            TestServices.ToolPath,
+            ["-t", "system", "-x", "/bin/sh", "-c", "exit 1"],
+            error: error);
+
+        Assert.AreEqual(1, exitCode);
+        Assert.AreEqual(string.Empty, error.ToString());
+    }
+
+    [TestMethod]
     [OSCondition(OperatingSystems.Windows)]
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_HostFilePaths(string toolkit)

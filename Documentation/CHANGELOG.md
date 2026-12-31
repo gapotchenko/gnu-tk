@@ -6,6 +6,9 @@
 
 Release date: not released yet
 
+- Fixed an issue where `gnu-tk -x` on Unix could report an internal error when
+  an executable was missing or could not be started. GNU-TK now reports
+  `GNUTK0008` with the operating system's error message
 - Fixed an issue where `gnu-tk path` could report success and print the original
   path when WSL path translation failed. It now reports `GNUTK0007` and exits
   with code `1`. On Windows, `gnu-tk path -g -a` now resolves drive-relative

@@ -21,5 +21,6 @@ enum DiagnosticCode
     SuitableToolkitNotFound = 4,
     ConfigurationFileLoadError = 5,
     BuiltInToolkitDirectoryNotFound = 6,
-    PathTranslationError = 7
+    PathTranslationError = 7,
+    ProcessStartError = 8
 }

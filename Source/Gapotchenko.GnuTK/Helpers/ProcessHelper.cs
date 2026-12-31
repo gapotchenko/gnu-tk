@@ -18,9 +18,7 @@ static class ProcessHelper
         using var sigIntRegistration = PosixSignalRegistration.Create(PosixSignal.SIGINT, IgnorePosixSignal);
         using var sigQuitRegistration = PosixSignalRegistration.Create(PosixSignal.SIGQUIT, IgnorePosixSignal);
 
-        using var process =
-            Process.Start(psi) ??
-            throw new InvalidOperationException(DiagnosticMessages.CannotStartProcess(psi.FileName));
+        using var process = StartProcess(psi);
         process.WaitForExit();
 
         return process.ExitCode;
@@ -39,9 +37,7 @@ static class ProcessHelper
             psi.KillOnParentExit = true;
 #endif
 
-        using var process =
-            Process.Start(psi) ??
-            throw new InvalidOperationException(DiagnosticMessages.CannotStartProcess(psi.FileName));
+        using var process = StartProcess(psi);
 
         bool hasOutput = false;
 
@@ -62,5 +58,21 @@ static class ProcessHelper
         process.WaitForExit();
 
         return process.ExitCode;
+    }
+
+    static Process StartProcess(ProcessStartInfo psi)
+    {
+        try
+        {
+            return
+                Process.Start(psi) ??
+                throw new DiagnosticException(
+                    DiagnosticMessages.CannotStartProcess(psi.FileName),
+                    DiagnosticCode.ProcessStartError);
+        }
+        catch (Win32Exception e)
+        {
+            throw new DiagnosticException(e, DiagnosticCode.ProcessStartError);
+        }
     }
 }
