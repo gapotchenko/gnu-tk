@@ -5,7 +5,7 @@ GNUTK0002     Invalid program arguments.
 GNUTK0003     Program arguments '{0}' and '{1}' cannot be specified simultaneously.
 GNUTK0004     No suitable GNU toolkit is found.
 GNUTK0005     Configuration file load error.
-GNUTK0006     Directory '{0}' of built-in toolkit '{1}' is not foumd.
+GNUTK0006     Directory '{0}' of built-in toolkit '{1}' is not found.
 GNUTK0007     Cannot translate path '{0}'.
 GNUTK0008     '{0}' process cannot be started.
 GNUTK0009     Invalid value '{0}' in {1} environment variable. Expected {2}.
