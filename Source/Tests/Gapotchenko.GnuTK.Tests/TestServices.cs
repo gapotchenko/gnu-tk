@@ -30,7 +30,7 @@ static class TestServices
                 yield return "cygwin";
             if (GitDeployment.EnumerateSetupInstances().Any(instance => File.Exists(instance.ResolvePath(@"usr\bin\sh.exe"))))
                 yield return "git";
-            if (WslDeployment.EnumerateSetupInstances(ValueInterval.FromInclusive(new Version(2, 0))).Any())
+            if (WslDeployment.EnumerateSetupInstances(ValueInterval.FromInclusive(new Version(2, 0))).Any(x => x.Distributions.EnumerateInstalled().Any()))
                 yield return "wsl";
             yield return "busybox"; // built-in
         }
