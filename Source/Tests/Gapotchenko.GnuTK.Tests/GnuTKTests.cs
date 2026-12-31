@@ -37,6 +37,29 @@ public class GnuTKTests
 
     [TestMethod]
     [DynamicData(nameof(GnuTK_TestData_Toolkits))]
+    public void GnuTK_LiteralArguments(string toolkit)
+    {
+        string[] values = [@"a\b", @"a\b c", @"a\\b", @"a\\b c", @"end\", @"end \", "a\\\"b", "a'b", ""];
+        var psi = new ProcessStartInfo
+        {
+            FileName = TestServices.ToolPath,
+            ArgumentList = { "-t", toolkit, "-l", "printf", "<%s>" },
+            CreateNoWindow = true,
+            RedirectStandardOutput = true
+        };
+        foreach (string value in values)
+            psi.ArgumentList.Add(value);
+
+        using var process = Process.Start(psi) ?? throw new InvalidOperationException("Cannot start GNU-TK.");
+        string actual = process.StandardOutput.ReadToEnd();
+        process.WaitForExit();
+
+        Assert.AreEqual(0, process.ExitCode);
+        Assert.AreEqual(string.Concat(values.Select(value => $"<{value}>")), actual);
+    }
+
+    [TestMethod]
+    [DynamicData(nameof(GnuTK_TestData_Toolkits))]
     public void GnuTK_Toolkit_Availability(string toolkit)
     {
         Assert.AreEqual(

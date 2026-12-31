@@ -8,6 +8,7 @@
 using Gapotchenko.FX.Collections.Generic;
 using Gapotchenko.GnuTK.Diagnostics;
 using Gapotchenko.GnuTK.Helpers;
+using System.Text;
 
 #pragma warning disable CA1822 // Mark members as static
 
@@ -23,27 +24,62 @@ class CygwinRuntime(Func<string, string> getToolPath) :
     ToolkitRuntime
 {
     /// <summary>
-    /// Adjusts the specified command-line argument before passing it to a Cygwin-based
-    /// toolkit, correcting distortions introduced by Cygwin.
+    /// Builds the native Windows command line for a Cygwin-based shell.
     /// </summary>
-    /// <param name="value">The command-line argument to adjust.</param>
-    /// <returns>The corrected command-line argument.</returns>
-    /// <remarks>
-    /// <para>
-    /// Cygwin and Cygwin-based toolchains alter the handling of the <c>\</c>
-    /// character in command-line arguments. While this usually has no consequences,
-    /// the loss of semantic precision can break certain scenarios.
-    /// </para>
-    /// <para>
-    /// Reasons of that behavior are not well understood and remain a mystery.
-    /// This function rectifies it back to the POSIX compliance.
-    /// </para>
-    /// </remarks>
-    public string AdjustCommandLineArgument(string value)
+    public string BuildShellArguments(
+        string shellPath,
+        string command,
+        IReadOnlyList<string> commandArguments,
+        IEnumerable<string>? extraShellArguments,
+        bool posixifyShell,
+        bool posixlyCorrect)
     {
-        return value
-            // "Undo" the distortions made by Cygwin.
-            .Replace(@"\", @"\\", StringComparison.Ordinal);
+        var builder = new StringBuilder();
+        if (posixifyShell && !posixlyCorrect)
+            builder.Append("-posix ");
+        builder.Append("-l");
+        if (extraShellArguments != null)
+        {
+            foreach (string argument in extraShellArguments)
+                AppendArgument(argument);
+        }
+        builder.Append(" -c");
+
+        // sh.exe sets POSIXLY_CORRECT in POSIX mode. Restore the caller's choice.
+        if (!posixlyCorrect)
+            command = "unset POSIXLY_CORRECT;" + command;
+        AppendArgument(command);
+
+        if (commandArguments is [])
+        {
+            AppendArgument(shellPath);
+        }
+        else
+        {
+            foreach (string argument in commandArguments)
+                AppendArgument(argument);
+        }
+
+        return builder.ToString();
+
+        void AppendArgument(string value)
+        {
+            if (builder.Length != 0)
+                builder.Append(' ');
+
+            // Cygwin interprets backslashes differently inside and outside double quotes.
+            // Always quote the entire argument and escape both special characters once.
+            // ProcessStartInfo.ArgumentList would apply Windows quoting a second time.
+
+            builder.Append('"');
+            foreach (char c in value)
+            {
+                if (c is '\\' or '"')
+                    builder.Append('\\');
+                builder.Append(c);
+            }
+            builder.Append('"');
+        }
     }
 
     public override string ConvertPathToGuestFormat(string path, ToolkitPathConversionOptions options)

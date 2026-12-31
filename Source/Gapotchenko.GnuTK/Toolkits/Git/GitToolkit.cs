@@ -5,10 +5,8 @@
 // File introduced by: Oleksiy Gapotchenko
 // Year of introduction: 2025
 
-using Gapotchenko.FX.Collections.Generic;
 using Gapotchenko.GnuTK.Helpers;
 using Gapotchenko.Shields.Git.Deployment;
-using System.Text;
 
 namespace Gapotchenko.GnuTK.Toolkits.Git;
 
@@ -89,28 +87,13 @@ sealed class GitToolkit(
             ToolkitEnvironment.PrependPaths(processEnvironment, Path.GetDirectoryName(shellPath));
         }
 
-        var shellArguments = psi.ArgumentList;
-        if (posixifyShell && !posixlyCorrect)
-            shellArguments.Add("-posix");
-        shellArguments.Add("-l");
-        if (extraShellArguments != null)
-            shellArguments.AddRange(extraShellArguments);
-        shellArguments.Add("-c");
-
-        var commandBuilder = new StringBuilder();
-        if (!posixlyCorrect)
-        {
-            // 'sh.exe' forcibly sets 'POSIXLY_CORRECT' environment variable.
-            // Unset it if not instructed by a user.
-            commandBuilder.Append("unset POSIXLY_CORRECT;");
-        }
-        commandBuilder.Append(m_Runtime.AdjustCommandLineArgument(command));
-        shellArguments.Add(commandBuilder.ToString());
-
-        if (commandArguments is [])
-            shellArguments.Add(shellPath);
-        else
-            shellArguments.AddRange(commandArguments.Select(m_Runtime.AdjustCommandLineArgument));
+        psi.Arguments = m_Runtime.BuildShellArguments(
+            shellPath,
+            command,
+            commandArguments,
+            extraShellArguments,
+            posixifyShell,
+            posixlyCorrect);
 
         return ProcessHelper.ExecuteCommand(psi);
     }

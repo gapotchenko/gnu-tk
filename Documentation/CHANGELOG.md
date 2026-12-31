@@ -6,6 +6,8 @@
 
 Release date: not released yet
 
+- Fixed an issue where GNU-TK could double backslashes in command-line arguments
+  passed to Git, Cygwin, and MSYS2 shells on Windows
 - Fixed an issue where `gnu-tk path` could misinterpret file names starting with
   `-` as options or return incorrect paths when using WSL, Cygwin, MSYS2, or Git
 - Fixed an issue where the NPM launcher reported success when a signal
