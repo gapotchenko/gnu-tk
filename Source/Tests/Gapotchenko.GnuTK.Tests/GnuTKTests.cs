@@ -96,6 +96,33 @@ public class GnuTKTests
     }
 
     [TestMethod]
+    [DynamicData(nameof(GnuTK_TestData_Toolkits))]
+    public void GnuTK_ShellCommandWildcards(string toolkit)
+    {
+        var directory = Directory.CreateTempSubdirectory("gnu-tk ");
+        try
+        {
+            File.WriteAllText(Path.Combine(directory.FullName, "first.txt"), string.Empty);
+            File.WriteAllText(Path.Combine(directory.FullName, "two words.txt"), string.Empty);
+
+            // Only the unquoted pattern in the command should expand.
+            using var output = new StringWriter();
+            int exitCode = ShellServices.ExecuteProcess(
+                TestServices.ToolPath,
+                ["-t", toolkit, "-c", """printf '<%s>' *.txt "*.txt" "$@";""", "sh", "*.txt"],
+                workingDirectory: directory.FullName,
+                output: output);
+
+            Assert.AreEqual(0, exitCode);
+            Assert.AreEqual("<first.txt><two words.txt><*.txt><*.txt>", output.ToString().TrimEnd());
+        }
+        finally
+        {
+            DeleteWorkingDirectory(directory);
+        }
+    }
+
+    [TestMethod]
     [OSCondition(OperatingSystems.Windows)]
     [DataRow("cygwin")]
     [DataRow("msys2")]
