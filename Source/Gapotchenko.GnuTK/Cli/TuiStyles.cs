@@ -14,7 +14,13 @@ static class TuiStyles
 {
     public static void ErrorPrologue(TextWriter textWriter, DiagnosticCode? errorCode)
     {
-        textWriter.Write(Invariant($"Error: {DiagnosticServices.GetErrorIdentifier(errorCode)}: "));
+        textWriter.Write("Error");
+        if (errorCode is { } code)
+        {
+            textWriter.Write(' ');
+            textWriter.Write(DiagnosticServices.GetErrorIdentifier(code));
+        }
+        textWriter.Write(": ");
     }
 
     public readonly struct Scope : IDisposable

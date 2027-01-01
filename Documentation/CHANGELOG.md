@@ -6,7 +6,8 @@
 
 Release date: not released yet
 
-- TODO
+- Error messages with diagnostic codes now follow a widely used diagnostic
+  format
 
 ## 2026
 
