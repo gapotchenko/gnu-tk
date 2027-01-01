@@ -13,7 +13,7 @@ namespace Gapotchenko.GnuTK.Diagnostics;
 /// <remarks>
 /// Must be in sync with <c>Documentation/Diagnostics/Errors.txt</c> file.
 /// </remarks>
-enum DiagnosticCode
+enum DiagnosticCode : short
 {
     MissingProgramArguments = 1,
     InvalidProgramArguments = 2,
