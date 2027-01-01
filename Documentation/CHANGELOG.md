@@ -9,9 +9,9 @@ Release date: December 31, 2026
 - Built-in BusyBox for Windows upgraded to
   `v1.39.0-FRP-6354-g5f09fb446 (2025-10-27)`
 - Fixed an issue where invalid values in `GNU_TK_ISOLATION` environment variable
-  caused an internal error. GNU-TK now reports `GNUTK0009` with the invalid
-  entry and accepted values. It accepts mixed-case names and treats lists
-  containing only whitespace and separators as unset
+  caused an internal error. GNU-TK now reports `GNUTK0009` error with the
+  invalid entry and accepted values. It accepts mixed-case names and treats
+  lists containing only whitespace and separators as unset
 - Fixed an issue where `gnu-tk -t auto` could still use the toolkit specified by
   `GNU_TK_TOOLKIT` environment variable. It now selects a toolkit automatically
   and passes `auto` to nested GNU-TK invocations
@@ -24,9 +24,9 @@ Release date: December 31, 2026
   an executable was missing or could not be started. GNU-TK now reports
   `GNUTK0008` with the operating system's error message
 - Fixed an issue where `gnu-tk path` could report success and print the original
-  path when WSL path translation failed. It now reports `GNUTK0007` and exits
-  with code `1`. On Windows, `gnu-tk path -g -a` now resolves drive-relative
-  paths such as `C:README.md` before translating them
+  path when WSL path translation failed. It now reports `GNUTK0007` error and
+  exits with code `1`. On Windows, `gnu-tk path -g -a` now resolves
+  drive-relative paths such as `C:README.md` before translating them
 - Fixed an issue where BusyBox on Windows could expand literal wildcards such as
   `*` and `?` in command-line arguments before the shell received them
 - Fixed an issue where a failing logout script in Cygwin or MSYS2 could cause
