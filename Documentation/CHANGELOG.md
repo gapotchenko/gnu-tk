@@ -1,5 +1,13 @@
 # What's New in GNU-TK
 
+## 2027
+
+### GNU-TK 2027.1 (Beta)
+
+Release date: not released yet
+
+- TODO
+
 ## 2026
 
 ### GNU-TK 2026.2
@@ -32,7 +40,7 @@ Release date: December 31, 2026
 - Fixed an issue where a failing logout script in Cygwin or MSYS2 could cause
   GNU-TK to return `1` regardless of the command's explicit exit code
 - Fixed an issue where `gnu-tk -x` and `gnu-tk -f` could resolve file names in
-  the guest environment instead of on the host. Both now use host paths.
+  the guest environment instead of on the host. Both now use host paths
 - Fixed an issue where GNU-TK could double backslashes in command-line arguments
   passed to Git, Cygwin, and MSYS2 shells on Windows
 - Fixed an issue where `gnu-tk path` could misinterpret file names starting with
